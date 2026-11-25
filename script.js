@@ -276,7 +276,7 @@
         li.classList.toggle('past', i < idx);
         buttons[i].setAttribute('aria-expanded', String(i === idx));
       });
-      set('#j-time', s.time); set('#j-step', s.step); set('#j-tip', s.tip);
+      set('#j-time', s.time); var rt = document.getElementById('jr-rider-time'); if (rt) rt.textContent = s.time; set('#j-step', s.step); set('#j-tip', s.tip);
       set('#j-h', s.h); set('#j-p', s.p); set('#j-wrong', s.wrong); set('#j-prism-t', s.prism);
       const tags = $('#j-prod'); tags.textContent = '';
       [].concat(s.prod).forEach(p => { const t = document.createElement('span'); t.textContent = p; tags.append(t); });
@@ -508,47 +508,15 @@
   });
 })();
 
-/* Integration orbit — True orbit: chips travel the rings, stay upright, pause on hover */
+/* Stack hub row: hovering an integration card lights its connector */
 (function () {
-  var stage = document.getElementById('ox');
-  if (!stage) return;
-  var nodes = Array.prototype.slice.call(stage.querySelectorAll('.ox-node'));
-  var spokes = nodes.map(function (n) { return stage.querySelector('.ox-spoke[data-s="' + n.dataset.s + '"]'); });
-  var RINGS = { 1: [150, 150], 2: [228, 228], 3: [306, 306] }, CX = 600, CY = 330;
-  var SPEED = { 1: 0.07, 2: 0.07, 3: 0.07 };        // one shared speed keeps the six chips evenly spaced        // radians per second
-  var ang = nodes.map(function (n) { return (+n.dataset.a) * Math.PI / 180; });
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var visible = false, last = 0;
-
-  function place() {
-    nodes.forEach(function (n, i) {
-      var r = RINGS[n.dataset.ring], a = ang[i];
-      var x = CX + r[0] * Math.cos(a), y = CY + r[1] * Math.sin(a);
-      var depth = (Math.sin(a) + 1) / 2;                // 0 = back (top), 1 = front (bottom)
-      n.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%)';
-      n.style.zIndex = n.matches(':hover, :focus') ? 20 : 3 + Math.round(depth * 10);
-      if (spokes[i]) spokes[i].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' L600 280');
-    });
-  }
-  function frame(t) {
-    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
-    last = t;
-    if (visible && !stage.dataset.hot && !document.hidden) {
-      nodes.forEach(function (n, i) { ang[i] += SPEED[n.dataset.ring] * dt; });
-      place();
-    }
-    requestAnimationFrame(frame);
-  }
-  nodes.forEach(function (n) {
-    n.addEventListener('focus', function () { stage.dataset.hot = n.dataset.s; place(); });
-    n.addEventListener('blur', function () { delete stage.dataset.hot; });
-    n.addEventListener('mouseenter', function () { requestAnimationFrame(place); });
+  var hub = document.getElementById('ox');
+  if (!hub) return;
+  hub.querySelectorAll('.hb-card').forEach(function (c) {
+    var on = function () { hub.dataset.hot = c.dataset.s; }, off = function () { delete hub.dataset.hot; };
+    c.addEventListener('mouseenter', on); c.addEventListener('focus', on);
+    c.addEventListener('mouseleave', off); c.addEventListener('blur', off);
   });
-  place();
-  if (still) return;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(stage);
-  else visible = true;
-  requestAnimationFrame(frame);
 })();
 
 /* Testimonials: split a leading number in each story headline into a big stat + label (text unchanged) */
@@ -598,4 +566,108 @@
     s.addEventListener('animationend', function () { s.remove(); });
     sparks.appendChild(s);
   });
+})();
+
+/* Ask Prism chat: type any question; Prism answers with a matching sample reply.
+   Replies reuse copy already on this page (sample, not a live model). */
+(function () {
+  var form = document.getElementById('agx-form');
+  if (!form) return;
+  var input = document.getElementById('agx-input'), thread = document.getElementById('agx-thread');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var REPLIES = [
+    [/stock|reorder|replenish|run out|refill|inventory/i, 'Auto Replenishment: restock suggested from real secondary sales before fast lines run out.'],
+    [/visit|beat|route|rep\b|salesperson|outlet/i, 'The outlet to visit first, the order to suggest, the target each rep should carry.'],
+    [/scheme|trade|promo|offer|spend/i, 'Timely prompts on schemes, range gaps and low stock, inside the app each person already uses.'],
+    [/recommend|assortment|product|sku|order/i, 'The right products and quantities for each outlet, with a suggested order ready on screen.'],
+    [/claim|bill|invoice/i, 'Claims settle on time. Restocks before the shelf runs out. Orders from real secondary sales.'],
+    [/sales|down|drop|why|madurai|decline/i, 'Three distributors are under 3 days of stock on fast lines, and 142 outlets on Beat 9 were not visited in two weeks. Reorders and a revised beat are ready for review.']
+  ];
+  var FALLBACK = 'Prism learns from the transactions Botree already runs, not from a data lake assembled after the fact.';
+  function bubble(cls, text) {
+    var p = document.createElement('p'); p.className = cls; p.textContent = text;
+    thread.appendChild(p); thread.scrollTop = thread.scrollHeight; return p;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    bubble('bubble-q', q);
+    var dots = document.createElement('span');
+    dots.className = 'agx-dots'; dots.setAttribute('aria-label', 'Prism is typing');
+    dots.innerHTML = '<i></i><i></i><i></i>';
+    thread.appendChild(dots); thread.scrollTop = thread.scrollHeight;
+    var reply = FALLBACK;
+    for (var i = 0; i < REPLIES.length; i++) if (REPLIES[i][0].test(q)) { reply = REPLIES[i][1]; break; }
+    setTimeout(function () { dots.remove(); bubble('bubble-a', reply); }, still ? 0 : 1100);
+  });
+})();
+
+/* Hero stream (light theme): a solid purple beam from the left; ribbons branch from one point —
+   light purple fanning up, light orange fanning down — with light waves travelling out, a draw-in on load
+   and a gentle breathing motion. */
+(function () {
+  var cv = document.querySelector('.hero-ascii');
+  if (!cv) return;
+  var hero = cv.parentElement, ctx = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, dpr, by, bx, ribbons = [], visible = true, last = 0, START = -1, REVEAL = still ? 1 : 0;
+  var PURPLE = [114, 9, 183], UP = [176, 130, 240], DN = [255, 160, 100], WAVE_UP = [124, 40, 210], WAVE_DN = [255, 120, 40];
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t | 0, a[1] + (b[1] - a[1]) * t | 0, a[2] + (b[2] - a[2]) * t | 0]; }
+  function build() {
+    var r = hero.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    var small = W < 720, logos = hero.querySelector('.hm-logos');
+    var lh = logos ? logos.offsetHeight : 0;
+    by = (H - lh) * (small ? .86 : .8); bx = W * .4; ribbons = [];
+    var nUp = small ? 5 : 8, nDn = small ? 2 : 4;
+    for (var i = 0; i < nUp; i++) { var k = (i + 1) / nUp; ribbons.push({ dir: -1, R: Math.pow(k, 1.15) * (by + H * .18), p: 2.4 - k * .9, w: .8 + k * .6, ph: i * 1.3, sp: .11 + (i % 6) * .014, phase: (i * .173) % 1 }); }
+    for (var j = 0; j < nDn; j++) { var kk = (j + 1) / nDn; ribbons.push({ dir: 1, R: Math.pow(kk, 1.3) * H * .32, p: 2.2 - kk * .6, w: .8 + kk * .5, ph: j * 1.7 + 3, sp: .12 + (j % 4) * .016, phase: (j * .29 + .5) % 1 }); }
+  }
+  function ry(R, x, now) {
+    if (x <= bx) return by;
+    var t = (x - bx) / (W - bx), breathe = 1 + .045 * Math.sin(now * .0006 + R.ph);
+    return by + R.dir * R.R * breathe * Math.pow(t, R.p);
+  }
+  function path(R, x0, x1, now) {
+    var steps = 70; ctx.beginPath();
+    for (var s = 0; s <= steps; s++) { var x = x0 + (x1 - x0) * s / steps, y = ry(R, x, now); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  }
+  function draw(now) {
+    if (START < 0) START = performance.now();
+    if (REVEAL < 1) { var pr = Math.min(1, (performance.now() - START) / 1800); REVEAL = 1 - Math.pow(1 - pr, 3); }
+    var sec = now * .001;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var xe = W * 1.02 * REVEAL;
+    ribbons.forEach(function (R) {
+      if (xe <= bx) return;
+      var col = R.dir < 0 ? UP : DN, root = R.dir < 0 ? PURPLE : DN, x0 = bx - W * .04;
+      var g = ctx.createLinearGradient(x0, 0, W, 0);
+      g.addColorStop(0, rgba(root, 0)); g.addColorStop(.18, rgba(root, .5)); g.addColorStop(.6, rgba(mix(root, col, .6), .75)); g.addColorStop(1, rgba(col, .85));
+      ctx.strokeStyle = g; ctx.lineWidth = R.w * 1.7; path(R, x0, Math.min(xe, W * 1.02), now); ctx.stroke();
+    });
+    if (REVEAL > .3) {
+      var hg = ctx.createRadialGradient(bx, by, 0, bx, by, 90);
+      hg.addColorStop(0, 'rgba(150,80,230,.28)'); hg.addColorStop(1, 'rgba(150,80,230,0)');
+      ctx.save(); ctx.scale(1, .45); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(bx, by / .45, 90, 0, 6.3); ctx.fill(); ctx.restore();
+    }
+    ctx.fillStyle = rgba(PURPLE, 1); ctx.fillRect(0, by - 1.75, W * REVEAL, 3.5);
+    if (REVEAL >= 1) ribbons.forEach(function (R) {
+      var head = (((sec * R.sp + R.phase) % 1.35) - .05) * W, L = W * .26;
+      var x0 = Math.max(0, head - L), x1 = Math.min(W * 1.02, head);
+      if (x1 <= x0 + 4) return;
+      var c = R.dir < 0 ? WAVE_UP : WAVE_DN, g = ctx.createLinearGradient(x0, 0, x1, 0);
+      g.addColorStop(0, rgba(c, 0)); g.addColorStop(.7, rgba(c, .5)); g.addColorStop(1, rgba(c, .8));
+      [[10, .12], [5, .22], [2.6, 1]].forEach(function (Lw) { ctx.strokeStyle = g; ctx.lineWidth = Lw[0]; ctx.globalAlpha = Lw[1]; path(R, x0, x1, now); ctx.stroke(); });
+      ctx.globalAlpha = 1;
+    });
+  }
+  function loop(t) { if (visible && t - last > 28) { last = t; draw(t); } requestAnimationFrame(loop); }
+  build(); draw(0);
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { build(); draw(performance.now()); }, 120); });
+  if (still) return;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
+  requestAnimationFrame(loop);
 })();
