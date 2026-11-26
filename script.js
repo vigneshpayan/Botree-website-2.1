@@ -508,17 +508,6 @@
   });
 })();
 
-/* Stack hub row: hovering an integration card lights its connector */
-(function () {
-  var hub = document.getElementById('ox');
-  if (!hub) return;
-  hub.querySelectorAll('.hb-card').forEach(function (c) {
-    var on = function () { hub.dataset.hot = c.dataset.s; }, off = function () { delete hub.dataset.hot; };
-    c.addEventListener('mouseenter', on); c.addEventListener('focus', on);
-    c.addEventListener('mouseleave', off); c.addEventListener('blur', off);
-  });
-})();
-
 /* Testimonials: split a leading number in each story headline into a big stat + label (text unchanged) */
 (function () {
   document.querySelectorAll('.t-copy .tag').forEach(function (h) {
