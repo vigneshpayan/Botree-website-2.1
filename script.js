@@ -593,67 +593,80 @@
   });
 })();
 
-/* Hero stream (light theme): a solid purple beam from the left; ribbons branch from one point —
-   light purple fanning up, light orange fanning down — with light waves travelling out, a draw-in on load
-   and a gentle breathing motion. */
+/* Hero lines (reference build): one soft purple beam from the left that fans into fine lines at ~45% width —
+   most sweep up to the right, a few sweep down — coloured lilac → pink → peach. Calm draw-in on load,
+   a slow breathing sway and a faint highlight gliding along a few lines. */
 (function () {
   var cv = document.querySelector('.hero-ascii');
   if (!cv) return;
   var hero = cv.parentElement, ctx = cv.getContext('2d');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W, H, dpr, by, bx, ribbons = [], visible = true, last = 0, START = -1, REVEAL = still ? 1 : 0;
-  var PURPLE = [114, 9, 183], UP = [176, 130, 240], DN = [255, 160, 100], WAVE_UP = [124, 40, 210], WAVE_DN = [255, 120, 40];
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
-  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t | 0, a[1] + (b[1] - a[1]) * t | 0, a[2] + (b[2] - a[2]) * t | 0]; }
+  var W, H, dpr, by, bx, lines = [], visible = true, last = 0, START = -1, REVEAL = still ? 1 : 0;
   function build() {
     var r = hero.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    var small = W < 720, logos = hero.querySelector('.hm-logos');
-    var lh = logos ? logos.offsetHeight : 0;
-    by = (H - lh) * (small ? .86 : .8); bx = W * .4; ribbons = [];
-    var nUp = small ? 5 : 8, nDn = small ? 2 : 4;
-    for (var i = 0; i < nUp; i++) { var k = (i + 1) / nUp; ribbons.push({ dir: -1, R: Math.pow(k, 1.15) * (by + H * .18), p: 2.4 - k * .9, w: .8 + k * .6, ph: i * 1.3, sp: .11 + (i % 6) * .014, phase: (i * .173) % 1 }); }
-    for (var j = 0; j < nDn; j++) { var kk = (j + 1) / nDn; ribbons.push({ dir: 1, R: Math.pow(kk, 1.3) * H * .32, p: 2.2 - kk * .6, w: .8 + kk * .5, ph: j * 1.7 + 3, sp: .12 + (j % 4) * .016, phase: (j * .29 + .5) % 1 }); }
+    var small = W < 720, logos = hero.querySelector('.hm-logos'), lh = logos ? logos.offsetHeight : 0;
+    by = (H - lh) * (small ? .84 : .8); bx = W * (small ? .3 : .45); lines = [];
+    var nUp = small ? 7 : 11, nDn = small ? 4 : 6, top = small ? by - H * .1 : H * .12;
+    for (var i = 0; i < nUp; i++) {                       // ends spread evenly up the right edge
+      var k = (i + 1) / nUp;
+      lines.push({ ey: by - (by - top) * Math.pow(k, .9) - H * .01, ph: i * .9, hi: i % 3 === 1, off: i * .37 });
+    }
+    for (var j = 0; j < nDn; j++) {                       // a few sweep down and leave through the bottom
+      var kk = (j + 1) / nDn;
+      lines.push({ ey: by + H * (.04 + Math.pow(kk, 1.3) * .8), ph: j * 1.3 + 2, hi: j === 2, off: j * .51 + .2 });
+    }
   }
-  function ry(R, x, now) {
-    if (x <= bx) return by;
-    var t = (x - bx) / (W - bx), breathe = 1 + .045 * Math.sin(now * .0006 + R.ph);
-    return by + R.dir * R.R * breathe * Math.pow(t, R.p);
+  function curve(L, now) {
+    var sway = still ? 0 : Math.sin(now * .00045 + L.ph) * H * .008, ey = L.ey + sway, d = W - bx;
+    return [bx, by, bx + d * .28, by, bx + d * .5, by + (ey - by) * .5, W + 4, ey];
   }
-  function path(R, x0, x1, now) {
-    var steps = 70; ctx.beginPath();
-    for (var s = 0; s <= steps; s++) { var x = x0 + (x1 - x0) * s / steps, y = ry(R, x, now); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-  }
+  function stroke(c) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]); ctx.stroke(); }
   function draw(now) {
     if (START < 0) START = performance.now();
-    if (REVEAL < 1) { var pr = Math.min(1, (performance.now() - START) / 1800); REVEAL = 1 - Math.pow(1 - pr, 3); }
-    var sec = now * .001;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    var xe = W * 1.02 * REVEAL;
-    ribbons.forEach(function (R) {
-      if (xe <= bx) return;
-      var col = R.dir < 0 ? UP : DN, root = R.dir < 0 ? PURPLE : DN, x0 = bx - W * .04;
-      var g = ctx.createLinearGradient(x0, 0, W, 0);
-      g.addColorStop(0, rgba(root, 0)); g.addColorStop(.18, rgba(root, .5)); g.addColorStop(.6, rgba(mix(root, col, .6), .75)); g.addColorStop(1, rgba(col, .85));
-      ctx.strokeStyle = g; ctx.lineWidth = R.w * 1.7; path(R, x0, Math.min(xe, W * 1.02), now); ctx.stroke();
-    });
-    if (REVEAL > .3) {
-      var hg = ctx.createRadialGradient(bx, by, 0, bx, by, 90);
-      hg.addColorStop(0, 'rgba(150,80,230,.28)'); hg.addColorStop(1, 'rgba(150,80,230,0)');
-      ctx.save(); ctx.scale(1, .45); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(bx, by / .45, 90, 0, 6.3); ctx.fill(); ctx.restore();
-    }
-    ctx.fillStyle = rgba(PURPLE, 1); ctx.fillRect(0, by - 1.75, W * REVEAL, 3.5);
-    if (REVEAL >= 1) ribbons.forEach(function (R) {
-      var head = (((sec * R.sp + R.phase) % 1.35) - .05) * W, L = W * .26;
-      var x0 = Math.max(0, head - L), x1 = Math.min(W * 1.02, head);
-      if (x1 <= x0 + 4) return;
-      var c = R.dir < 0 ? WAVE_UP : WAVE_DN, g = ctx.createLinearGradient(x0, 0, x1, 0);
-      g.addColorStop(0, rgba(c, 0)); g.addColorStop(.7, rgba(c, .5)); g.addColorStop(1, rgba(c, .8));
-      [[10, .12], [5, .22], [2.6, 1]].forEach(function (Lw) { ctx.strokeStyle = g; ctx.lineWidth = Lw[0]; ctx.globalAlpha = Lw[1]; path(R, x0, x1, now); ctx.stroke(); });
+    if (REVEAL < 1) { var pr = Math.min(1, (performance.now() - START) / 2000); REVEAL = 1 - Math.pow(1 - pr, 3); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * REVEAL + 2, H); ctx.clip();
+    var g = ctx.createLinearGradient(bx, 0, W, 0);
+    g.addColorStop(0, 'rgba(140,60,240,.9)'); g.addColorStop(.3, 'rgba(176,96,236,.8)'); g.addColorStop(.6, 'rgba(236,120,170,.75)'); g.addColorStop(1, 'rgba(255,146,72,.8)');
+    ctx.strokeStyle = g; ctx.lineWidth = W < 720 ? 1.5 : 2;
+    lines.forEach(function (L) { stroke(curve(L, now)); });
+    // the single beam from the left edge into the fan root
+    var bg = ctx.createLinearGradient(0, 0, bx, 0);
+    bg.addColorStop(0, 'rgba(140,60,240,.2)'); bg.addColorStop(1, 'rgba(140,60,240,.2)');
+    ctx.fillStyle = bg; ctx.fillRect(0, by - 1.5, bx + 2, 3);
+    // one light pulse enters from the left along the beam, reaches the split, then spreads into every line at once
+    if (!still && REVEAL >= 1) {
+      var PER = 3600, p = (now % PER) / PER;
+      var seg = 120, paths = [];
+      lines.forEach(function (L) {
+        var c = curve(L, now), pts = [], acc = [];
+        for (var bq = 0; bq <= 40; bq++) { pts.push([bx * bq / 40, by]); acc.push(bx * bq / 40); }
+        for (var q = 1; q <= 48; q++) {
+          var t = q / 48, u = 1 - t;
+          var x = u*u*u*c[0] + 3*u*u*t*c[2] + 3*u*t*t*c[4] + t*t*t*c[6], y = u*u*u*c[1] + 3*u*u*t*c[3] + 3*u*t*t*c[5] + t*t*t*c[7];
+          var pv = pts[pts.length - 1]; acc.push(acc[acc.length - 1] + Math.hypot(x - pv[0], y - pv[1])); pts.push([x, y]);
+        }
+        paths.push([pts, acc]);
+      });
+      var fade = p > .9 ? (1 - p) / .1 : 1, A = .38;           // first 38%: along the beam; then every line together
+      ctx.beginPath();
+      paths.forEach(function (P) {
+        var pts = P[0], acc = P[1], len = acc[acc.length - 1], on = false;
+        var head = p < A ? (p / A) * bx : bx + Math.pow((p - A) / (1 - A), .85) * (len - bx + seg), tail = head - seg;
+        for (var m = 0; m < pts.length; m++) {
+          if (acc[m] < tail || acc[m] > head) { on = false; continue; }
+          on ? ctx.lineTo(pts[m][0], pts[m][1]) : (ctx.moveTo(pts[m][0], pts[m][1]), on = true);
+        }
+      });
+      ctx.globalAlpha = fade;
+      ctx.lineWidth = W < 720 ? 6 : 8; ctx.strokeStyle = 'rgba(155,77,255,.16)'; ctx.stroke();   // soft light around the pulse
+      ctx.lineWidth = W < 720 ? 2 : 2.6; ctx.strokeStyle = 'rgba(114,9,183,1)'; ctx.stroke();    // the pulse itself
       ctx.globalAlpha = 1;
-    });
+    }
+    ctx.restore();
   }
-  function loop(t) { if (visible && t - last > 28) { last = t; draw(t); } requestAnimationFrame(loop); }
+  function loop(t) { if (visible && t - last > 30) { last = t; draw(t); } requestAnimationFrame(loop); }
   build(); draw(0);
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { build(); draw(performance.now()); }, 120); });
   if (still) return;

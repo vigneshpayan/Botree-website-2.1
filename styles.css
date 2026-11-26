@@ -4138,3 +4138,17 @@ body { background: #fff; }
   .bt-trunk { display: none; }
   .bt-int-grid::before { content: ""; position: absolute; left: 23px; top: -18px; bottom: 34px; width: 1.5px; background: #D9C6F0; border-radius: 2px; }
 }
+
+/* Hero (reference): soft lilac shade from the top behind a frosted nav; clean white below for the lines */
+.hero.hero-light.hero-stream.hero-stream-light { background:
+    radial-gradient(60% 34% at 85% 0%, rgba(186, 132, 232, .55), rgba(186, 132, 232, 0) 75%),
+    linear-gradient(180deg, #DCC2F1 0%, rgba(228, 208, 246, .75) 12%, rgba(242, 232, 250, .45) 24%, rgba(255, 255, 255, 0) 38%),
+    #fff; }
+.site-header .nav-shell { background: rgba(255, 255, 255, .72); border: 1px solid rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 10px 30px -20px rgba(80, 30, 130, .35); }
+.site-header.scrolled .nav-shell { background: rgba(255, 255, 255, .78); }
+@media (max-width: 720px) { .hero-stream-light .hero-ascii { opacity: .55; } }
+/* Trusted-by strip now sits below the hero as its own band */
+.logos-band { padding-top: 28px; padding-bottom: 28px; }
+.logos-band .hm-logos { margin: 0; padding: 0; border-top: 0; }
