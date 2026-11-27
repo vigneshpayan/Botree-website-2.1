@@ -516,6 +516,7 @@
     if (!m) { h.classList.add('t-word'); return; }
     h.textContent = '';
     var n = document.createElement('span'); n.className = 't-num'; n.textContent = m[1];
+    n.style.setProperty('--chars', m[1].replace(/\s/g, '').length);
     var l = document.createElement('span'); l.className = 't-lbl'; l.textContent = ' ' + m[2];
     h.append(n, l);
   });

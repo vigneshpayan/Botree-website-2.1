@@ -4420,3 +4420,6 @@ body { background: #fff; }
 .ui-convo .c-a .spark { background: #7209B7; }
 .ui-scan .scanline { background: #7209B7; box-shadow: none; height: 2px; opacity: .7; }
 .ui-fraud .ui-row.flag { box-shadow: none; }
+/* Testimonial stat: long figures (e.g. "35,000+") shrink to fit the 230px column instead of running into the quote */
+@media (min-width: 821px) { .t-copy .t-num { font-size: min(84px, calc(220px / (var(--chars, 3) * .62))); } }
+.t-copy .tag { min-width: 0; overflow-wrap: anywhere; }
