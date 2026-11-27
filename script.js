@@ -801,7 +801,10 @@
     if (!on) return;
     if (instant) seg.style.transition = 'none';
     seg.style.width = on.offsetWidth + 'px';
-    seg.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    seg.style.height = on.offsetHeight + 'px';
+    seg.style.bottom = 'auto';
+    seg.style.top = '0';
+    seg.style.transform = 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)';
     if (instant) { void seg.offsetWidth; seg.style.transition = ''; }
   }
   place(true);
