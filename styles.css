@@ -4235,3 +4235,24 @@ body { background: #fff; }
 .ox .bt-head { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 16px; margin-bottom: 40px; }
 .ox .bt-head .lead { justify-self: center; max-width: 620px; }
 @media (min-width: 1024px) { section.ox { padding-top: 88px; padding-bottom: 88px; } }
+
+/* ===== Hero (reference video): Prism tile at the fan root + black buttons ===== */
+.hero-hub { position: absolute; z-index: 1; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 26px; display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(120% 120% at 100% 100%, #EE3F8E 0%, rgba(238, 63, 142, 0) 60%), linear-gradient(140deg, #FF7B3A 0%, #FF5E52 48%, #F2477A 100%);
+  box-shadow: 0 22px 44px -20px rgba(242, 71, 122, .6), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.hero-hub .hero-star { display: block; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); transition: filter .25s; }
+.hero-hub.is-hit .hero-star { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .85)); }
+@media (max-width: 720px) { .hero-hub { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 18px; } .hero-hub .hero-star { width: 28px; height: 28px; } }
+@media (max-width: 720px) { .hero-stream-light .hero-ascii { opacity: 1; } }
+/* black buttons, as in the reference */
+.hero-stream-light .btn.btn-demo, .hero-stream-light .btn.btn-demo:hover, .site-header .nav-shell .btn.btn-demo, .site-header .nav-shell .btn {
+  background: #222 !important; background-image: none !important; color: #fff; border-radius: 15px; box-shadow: none; }
+.hero-stream-light .btn.btn-demo:hover, .site-header .nav-shell .btn:hover { background: #3A1260 !important; }
+/* Hero: lighter purple shade at the top */
+.hero.hero-light.hero-stream.hero-stream-light { background:
+    radial-gradient(60% 30% at 85% 0%, rgba(186, 132, 232, .28), rgba(186, 132, 232, 0) 75%),
+    linear-gradient(180deg, #EBDDF7 0%, rgba(238, 226, 249, .6) 12%, rgba(246, 240, 252, .35) 22%, rgba(255, 255, 255, 0) 34%),
+    #fff; }
+/* Nav sits 15px lower */
+.site-header { padding-top: 39px; }
+.hero-wrap { margin-top: -103px; }

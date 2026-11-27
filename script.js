@@ -635,82 +635,98 @@
   }
 })();
 
-/* Hero lines (reference build): one soft purple beam from the left that fans into fine lines at ~45% width —
-   most sweep up to the right, a few sweep down — coloured lilac → pink → peach. Calm draw-in on load,
-   a slow breathing sway and a faint highlight gliding along a few lines. */
+/* Hero (reference video): a train of purple dashes runs along a faint line into the Prism tile; the star turns,
+   then magenta → orange sparks burst out along every line of the fan. ~2.2s loop. */
 (function () {
   var cv = document.querySelector('.hero-ascii');
   if (!cv) return;
-  var hero = cv.parentElement, ctx = cv.getContext('2d');
+  var hero = cv.parentElement, ctx = cv.getContext('2d'), hub = hero.querySelector('.hero-hub'), star = hub && hub.querySelector('.hero-star');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W, H, dpr, by, bx, lines = [], visible = true, last = 0, START = -1, REVEAL = still ? 1 : 0;
+  var W, H, dpr, by, bx, small, lines = [], paths = [], visible = true, last = 0, T0 = -1;
+  var CYCLE = 3.6, ARRIVE = .36;                       // seconds; dashes reach the tile at 36% of the cycle
+  function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function build() {
     var r = hero.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    var small = W < 720, logos = hero.querySelector('.hm-logos'), lh = logos ? logos.offsetHeight : 0;
-    by = (H - lh) * (small ? .84 : .8); bx = W * (small ? .3 : .45); lines = [];
-    var nUp = small ? 7 : 11, nDn = small ? 4 : 6, top = small ? by - H * .1 : H * .12;
-    for (var i = 0; i < nUp; i++) {                       // ends spread evenly up the right edge
-      var k = (i + 1) / nUp;
-      lines.push({ ey: by - (by - top) * Math.pow(k, .9) - H * .01, ph: i * .9, hi: i % 3 === 1, off: i * .37 });
-    }
-    for (var j = 0; j < nDn; j++) {                       // a few sweep down and leave through the bottom
-      var kk = (j + 1) / nDn;
-      lines.push({ ey: by + H * (.04 + Math.pow(kk, 1.3) * .8), ph: j * 1.3 + 2, hi: j === 2, off: j * .51 + .2 });
-    }
+    small = W < 720;
+    bx = W * (small ? .32 : .486); by = H * (small ? .84 : .76);
+    if (hub) { hub.style.left = bx + 'px'; hub.style.top = by + 'px'; }
+    lines = [];
+    var nUp = small ? 7 : 11, nDn = small ? 4 : 6, top = small ? by - H * .12 : H * .2;
+    for (var i = 0; i < nUp; i++) { var k = (i + 1) / nUp; lines.push({ ey: by - (by - top) * Math.pow(k, .95) - H * .012, ex: W + 4, s: i % 2 ? .45 : 1 }); }
+    for (var j = 0; j < nDn; j++) { var kk = (j + 1) / nDn; lines.push({ ey: by + H * (.025 + Math.pow(kk, 1.25) * .5), ex: W * (1.02 - kk * .22), s: j % 2 ? .4 : .9 }); }
+    paths = lines.map(function (L, i) {
+      var d = L.ex - bx, c = [bx, by, bx + d * .25, by, bx + d * .45, by + (L.ey - by) * .6, L.ex, L.ey], pts = [], acc = [0];
+      for (var q = 0; q <= 60; q++) {
+        var t = q / 60, u = 1 - t;
+        var x = u*u*u*c[0] + 3*u*u*t*c[2] + 3*u*t*t*c[4] + t*t*t*c[6], y = u*u*u*c[1] + 3*u*u*t*c[3] + 3*u*t*t*c[5] + t*t*t*c[7];
+        if (q) acc.push(acc[q - 1] + Math.hypot(x - pts[q - 1][0], y - pts[q - 1][1]));
+        pts.push([x, y]);
+      }
+      return { c: c, pts: pts, acc: acc, len: acc[60], s: L.s, delay: rnd(i) * .32, delay2: .35 + rnd(i + 40) * .4, two: rnd(i + 80) > .68 };
+    });
   }
-  function curve(L, now) {
-    var sway = still ? 0 : Math.sin(now * .00045 + L.ph) * H * .008, ey = L.ey + sway, d = W - bx;
-    return [bx, by, bx + d * .28, by, bx + d * .5, by + (ey - by) * .5, W + 4, ey];
+  function at(P, dist) {                                 // point on a path at a distance
+    if (dist <= 0) return P.pts[0]; if (dist >= P.len) return P.pts[60];
+    var lo = 0, hi = 60; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (P.acc[m] < dist) lo = m; else hi = m; }
+    var f = (dist - P.acc[lo]) / (P.acc[hi] - P.acc[lo]); return [P.pts[lo][0] + (P.pts[hi][0] - P.pts[lo][0]) * f, P.pts[lo][1] + (P.pts[hi][1] - P.pts[lo][1]) * f];
   }
-  function stroke(c) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]); ctx.stroke(); }
-  function draw(now) {
-    if (START < 0) START = performance.now();
-    if (REVEAL < 1) { var pr = Math.min(1, (performance.now() - START) / 2000); REVEAL = 1 - Math.pow(1 - pr, 3); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * REVEAL + 2, H); ctx.clip();
-    var g = ctx.createLinearGradient(bx, 0, W, 0);
-    g.addColorStop(0, 'rgba(140,60,240,.9)'); g.addColorStop(.3, 'rgba(176,96,236,.8)'); g.addColorStop(.6, 'rgba(236,120,170,.75)'); g.addColorStop(1, 'rgba(255,146,72,.8)');
-    ctx.strokeStyle = g; ctx.lineWidth = W < 720 ? 1.5 : 2;
-    lines.forEach(function (L) { stroke(curve(L, now)); });
-    // the single beam from the left edge into the fan root
-    var bg = ctx.createLinearGradient(0, 0, bx, 0);
-    bg.addColorStop(0, 'rgba(140,60,240,.2)'); bg.addColorStop(1, 'rgba(140,60,240,.2)');
-    ctx.fillStyle = bg; ctx.fillRect(0, by - 1.5, bx + 2, 3);
-    // one light pulse enters from the left along the beam, reaches the split, then spreads into every line at once
-    if (!still && REVEAL >= 1) {
-      var PER = 3600, p = (now % PER) / PER;
-      var seg = 120, paths = [];
-      lines.forEach(function (L) {
-        var c = curve(L, now), pts = [], acc = [];
-        for (var bq = 0; bq <= 40; bq++) { pts.push([bx * bq / 40, by]); acc.push(bx * bq / 40); }
-        for (var q = 1; q <= 48; q++) {
-          var t = q / 48, u = 1 - t;
-          var x = u*u*u*c[0] + 3*u*u*t*c[2] + 3*u*t*t*c[4] + t*t*t*c[6], y = u*u*u*c[1] + 3*u*u*t*c[3] + 3*u*t*t*c[5] + t*t*t*c[7];
-          var pv = pts[pts.length - 1]; acc.push(acc[acc.length - 1] + Math.hypot(x - pv[0], y - pv[1])); pts.push([x, y]);
-        }
-        paths.push([pts, acc]);
-      });
-      var fade = p > .9 ? (1 - p) / .1 : 1, A = .38;           // first 38%: along the beam; then every line together
-      ctx.beginPath();
+  function spark(P, prog) {
+    var L = small ? 30 : 48, head = prog * (P.len + L), tail = head - L;
+    if (head <= 26) return;                              // still hidden under the tile
+    var h = at(P, head), t = at(P, Math.max(tail, 0)), g = ctx.createLinearGradient(t[0], t[1], h[0], h[1]);
+    g.addColorStop(0, 'rgba(232,63,176,0)'); g.addColorStop(.35, 'rgba(232,63,176,.95)'); g.addColorStop(1, 'rgba(255,138,61,1)');
+    ctx.strokeStyle = g; ctx.lineWidth = small ? 3 : 4; ctx.beginPath(); ctx.moveTo(t[0], t[1]);
+    for (var m = 0; m <= 60; m++) if (P.acc[m] > Math.max(tail, 0) && P.acc[m] < head) ctx.lineTo(P.pts[m][0], P.pts[m][1]);
+    ctx.lineTo(h[0], h[1]); ctx.stroke();
+  }
+  function draw(ms) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // fan lines
+    paths.forEach(function (P) {
+      var g = ctx.createLinearGradient(bx, 0, W, 0);
+      g.addColorStop(0, 'rgba(176,92,240,' + (.95 * P.s) + ')'); g.addColorStop(.45, 'rgba(232,130,214,' + (.8 * P.s) + ')'); g.addColorStop(1, 'rgba(253,176,150,' + (.75 * P.s) + ')');
+      ctx.strokeStyle = g; ctx.lineWidth = small ? 1.6 : 2.4; ctx.beginPath(); ctx.moveTo(P.c[0], P.c[1]);
+      ctx.bezierCurveTo(P.c[2], P.c[3], P.c[4], P.c[5], P.c[6], P.c[7]); ctx.stroke();
+    });
+    // faint feed line from the left
+    ctx.fillStyle = 'rgba(214,196,240,.45)'; ctx.fillRect(0, by - 1, bx, 2);
+    if (still) return;
+    var T = ms / 1000, n = Math.floor(T / CYCLE), p = (T - n * CYCLE) / CYCLE;
+    // train of dashes running into the tile
+    if (p < ARRIVE) {
+      var e = p / ARRIVE, run = bx + 220, head0 = -220 + e * run, DL = small ? 34 : 60, GAP = small ? 26 : 34;
+      ctx.strokeStyle = '#9B2BEF'; ctx.lineWidth = small ? 3 : 4;
+      for (var d = 0; d < 3; d++) {
+        var hx = head0 - d * (DL + GAP), tx = hx - DL;
+        if (hx < 0 || tx > bx) continue;
+        ctx.beginPath(); ctx.moveTo(Math.max(tx, 0), by); ctx.lineTo(Math.min(hx, bx), by); ctx.stroke();
+      }
+    }
+    // bursts: this cycle's and the tail of the previous one
+    [n, n - 1].forEach(function (c) {
+      var since = T - (c * CYCLE + ARRIVE * CYCLE);
+      if (since < 0) return;
       paths.forEach(function (P) {
-        var pts = P[0], acc = P[1], len = acc[acc.length - 1], on = false;
-        var head = p < A ? (p / A) * bx : bx + Math.pow((p - A) / (1 - A), .85) * (len - bx + seg), tail = head - seg;
-        for (var m = 0; m < pts.length; m++) {
-          if (acc[m] < tail || acc[m] > head) { on = false; continue; }
-          on ? ctx.lineTo(pts[m][0], pts[m][1]) : (ctx.moveTo(pts[m][0], pts[m][1]), on = true);
-        }
+        [[P.delay, true], [P.delay2, P.two]].forEach(function (sp) {
+          if (!sp[1]) return;
+          var tt = (since - sp[0] * CYCLE * .5) / 2;
+          if (tt <= 0 || tt >= 1) return;
+          spark(P, 1 - Math.pow(1 - tt, 2.2));
+        });
       });
-      ctx.globalAlpha = fade;
-      ctx.lineWidth = W < 720 ? 6 : 8; ctx.strokeStyle = 'rgba(155,77,255,.16)'; ctx.stroke();   // soft light around the pulse
-      ctx.lineWidth = W < 720 ? 2 : 2.6; ctx.strokeStyle = 'rgba(114,9,183,1)'; ctx.stroke();    // the pulse itself
-      ctx.globalAlpha = 1;
+    });
+    // star turns a quarter on each arrival and pulses
+    if (star) {
+      var sinceA = T - (n * CYCLE + ARRIVE * CYCLE), turns = n + (sinceA >= 0 ? Math.min(1, 1 - Math.pow(1 - Math.min(1, sinceA / .9), 3)) : 0);
+      var pulse = sinceA >= 0 && sinceA < .8 ? 1 + .16 * Math.sin(Math.PI * sinceA / .8) : 1;
+      star.style.transform = 'rotate(' + (turns * 90) + 'deg) scale(' + pulse + ')';
+      hub.classList.toggle("is-hit", sinceA >= 0 && sinceA < .7);
     }
-    ctx.restore();
   }
-  function loop(t) { if (visible && t - last > 30) { last = t; draw(t); } requestAnimationFrame(loop); }
+  function loop(t) { if (visible && t - last > 16) { last = t; if (T0 < 0) T0 = t; draw(t - T0); } requestAnimationFrame(loop); }
   build(); draw(0);
-  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { build(); draw(performance.now()); }, 120); });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { build(); draw(performance.now() - Math.max(T0, 0)); }, 120); });
   if (still) return;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
   requestAnimationFrame(loop);
