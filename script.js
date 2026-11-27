@@ -557,12 +557,12 @@
   });
 })();
 
-/* Ask Prism chat: type any question; Prism answers with a matching sample reply.
+/* Ask Prism chat: tap a 'Try asking' chip (or type, if a compose box exists); Prism answers with a matching sample reply.
    Replies reuse copy already on this page (sample, not a live model). */
 (function () {
-  var form = document.getElementById('agx-form');
-  if (!form) return;
-  var input = document.getElementById('agx-input'), thread = document.getElementById('agx-thread');
+  var form = document.getElementById('agx-form'), thread = document.getElementById('agx-thread');
+  if (!thread) return;
+  var input = document.getElementById('agx-input');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var REPLIES = [
     [/stock|reorder|replenish|run out|refill|inventory/i, 'Auto Replenishment: restock suggested from real secondary sales before fast lines run out.'],
@@ -574,14 +574,13 @@
   ];
   var FALLBACK = 'Prism learns from the transactions Botree already runs, not from a data lake assembled after the fact.';
   function bubble(cls, text) {
-    var p = document.createElement('p'); p.className = cls; p.textContent = text;
+    var p = document.createElement('p'); p.className = cls + ' is-new'; p.textContent = text;
     thread.appendChild(p); thread.scrollTop = thread.scrollHeight; return p;
   }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var q = input.value.trim();
-    if (!q) return;
-    input.value = '';
+  var busy = false;
+  function ask(q, chip) {
+    if (!q || busy) return;
+    busy = true;
     bubble('bubble-q', q);
     var dots = document.createElement('span');
     dots.className = 'agx-dots'; dots.setAttribute('aria-label', 'Prism is typing');
@@ -589,8 +588,51 @@
     thread.appendChild(dots); thread.scrollTop = thread.scrollHeight;
     var reply = FALLBACK;
     for (var i = 0; i < REPLIES.length; i++) if (REPLIES[i][0].test(q)) { reply = REPLIES[i][1]; break; }
-    setTimeout(function () { dots.remove(); bubble('bubble-a', reply); }, still ? 0 : 1100);
+    if (chip) chip.classList.add('is-asked');
+    setTimeout(function () { dots.remove(); bubble('bubble-a', reply); busy = false; }, still ? 0 : 1100);
+  }
+  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value.trim(); input.value = ''; ask(q); });
+  document.querySelectorAll('#agx-chips .agx-chip').forEach(function (c) {
+    c.addEventListener('click', function () { ask(c.textContent.trim(), c); });
   });
+  // Story on first view: the question types in, Prism "thinks", the answer streams word by word, then the chips arrive one by one
+  var stage = thread.closest('.agx-stage'), tryBox = document.querySelector('.agx-try');
+  var q0 = thread.querySelector('.bubble-q'), a0 = thread.querySelector('.bubble-a');
+  if (stage && q0 && a0 && !still && 'IntersectionObserver' in window) {
+    var qText = q0.textContent, segs = [];
+    a0.childNodes.forEach(function (n) { segs.push([n.textContent, n.nodeType === 1]); });
+    thread.innerHTML = ''; busy = true;
+    if (tryBox) tryBox.classList.add('is-pre');
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return; io.disconnect();
+      setTimeout(function () {
+        var qb = bubble('bubble-q', ''), i = 0;
+        var tq = setInterval(function () {
+          qb.textContent = qText.slice(0, ++i);
+          if (i >= qText.length) { clearInterval(tq); think(); }
+        }, 32);
+      }, 450);
+    }, { threshold: .45 });
+    io.observe(stage);
+    function think() {
+      var dots = document.createElement('span');
+      dots.className = 'agx-dots'; dots.setAttribute('aria-label', 'Prism is typing'); dots.innerHTML = '<i></i><i></i><i></i>';
+      setTimeout(function () { thread.appendChild(dots); }, 250);
+      setTimeout(function () { dots.remove(); stream(); }, 1500);
+    }
+    function stream() {
+      var ab = document.createElement('p'); ab.className = 'bubble-a is-new'; thread.appendChild(ab);
+      var words = [];
+      segs.forEach(function (sg) { sg[0].split(/(\s+)/).forEach(function (w) { if (w) words.push([w, sg[1]]); }); });
+      var k = 0, cur = null, curBold = null;
+      var tw = setInterval(function () {
+        var w = words[k++];
+        if (cur === null || curBold !== w[1]) { cur = w[1] ? document.createElement('strong') : document.createTextNode(''); curBold = w[1]; ab.appendChild(cur); }
+        cur.textContent += w[0]; thread.scrollTop = thread.scrollHeight;
+        if (k >= words.length) { clearInterval(tw); setTimeout(function () { if (tryBox) tryBox.classList.remove('is-pre'); busy = false; }, 350); }
+      }, 45);
+    }
+  }
 })();
 
 /* Hero lines (reference build): one soft purple beam from the left that fans into fine lines at ~45% width —
