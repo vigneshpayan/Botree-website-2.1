@@ -4479,3 +4479,24 @@ body { background: #fff; }
 /* Contrast: icons on coloured badges reach ≥3:1 */
 .tw-today .tw-td i { color: #B42323; }
 .pf-ui .tick, .pf-ui .ui-cta b, .pf-ui .ui-tap b, .pf-ui b.warn { background-color: #E0561A !important; }
+/* Trusted-by strip: real logos (68), greyscale until hovered; slower loop for the longer set */
+.logos-band .marquee-track, .hm-logos .marquee-track { animation-duration: 190s; gap: 8px; }
+.hm-logos .logo-chip { height: 56px; padding: 0 14px; display: grid; place-items: center; }
+.hm-logos .logo-chip img { width: auto; height: auto; max-height: 44px; max-width: 120px; object-fit: contain; filter: grayscale(1); opacity: .65; transition: filter .3s, opacity .3s; }
+.hm-logos .logo-chip:hover img { filter: none; opacity: 1; }
+.hm-logos .logo-chip { height: 72px; padding: 0 6px; }
+.hm-logos .logo-chip img { max-height: 72px; max-width: 144px; opacity: .75; }
+@media (max-width: 720px) { .hm-logos .logo-chip { height: 60px; } .hm-logos .logo-chip img { max-height: 60px; max-width: 120px; } }
+/* Trusted-by logos in full colour */
+.hm-logos .logo-chip img, .hm-logos .logo-chip:hover img { filter: none; opacity: 1; }
+/* Stack certifications: no sub-label, larger badges */
+.bt-certs small { display: none; }
+.bt-certs .cert-img { height: 76px; margin-bottom: 12px; }
+.bt-certs .cert-img img { max-height: 76px; max-width: 150px; }
+.bt-certs strong { font-size: 15px; }
+@media (max-width: 720px) { .bt-certs .cert-img { height: 60px; } .bt-certs .cert-img img { max-height: 60px; max-width: 120px; } }
+.bt-certs .cert-img { height: 100px; }
+.bt-certs .cert-img img { max-height: 100px; max-width: 170px; }
+.bt-certs .cert-img img { height: 88px !important; width: auto !important; max-height: none; max-width: 180px; object-fit: contain; }
+.bt-certs li:first-child .cert-img img { height: 64px !important; }
+@media (max-width: 720px) { .bt-certs .cert-img img { height: 68px !important; } .bt-certs li:first-child .cert-img img { height: 48px !important; } }
