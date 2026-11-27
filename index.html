@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cms.botree.ai">
-<link rel="stylesheet" href="styles.css?v=20261127152450">
+<link rel="stylesheet" href="styles.css?v=20261127155816">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -46,7 +46,7 @@
         <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-ink" href="https://www.botree.ai/get-started">Book a demo</a>
+      <a class="btn btn-ink bd-fx" href="https://www.botree.ai/get-started"><span class="bd-liquid" aria-hidden="true"></span><span class="bd-label">Book a demo</span><span class="bd-sparks" aria-hidden="true"></span></a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h16M3 15h16"/></svg>
@@ -220,7 +220,7 @@
         <div class="hero-copy">
           <h1 class="display" id="hero-title">The Route-to-Market<br>Backbone for the <span class="brand-text">AI Era.</span></h1>
           <p class="lead">Reach every outlet through distributors, sales teams, vans and retailers. Turn every order into the next right decision.</p>
-          <a class="btn btn-ink btn-demo" href="https://www.botree.ai/get-started">Book a demo<span class="orb orb-bt" aria-hidden="true"><i class="a1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg></i><i class="a2"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg></i></span></a>
+          <a class="btn btn-ink btn-demo bd-fx" href="https://www.botree.ai/get-started"><span class="bd-liquid" aria-hidden="true"></span><span class="bd-label">Book a demo</span><span class="bd-sparks" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
@@ -314,18 +314,51 @@
 
         <!-- The salesperson -->
         <div class="tw-panel" role="tabpanel" id="ba-sales" aria-labelledby="bt-sales" hidden>
-          <h3 class="tw-title"><span class="todo">[The salesperson — panel title to supply]</span></h3>
-          <p><span class="todo">[TODAY → WITH BOTREE rows to supply]</span></p>
-          <div class="tw-metrics"><div class="tw-metric"><span class="todo">[KPI 1 to supply]</span></div><div class="tw-metric"><span class="todo">[KPI 2 to supply]</span></div></div>
-          <p class="tw-runs">Runs on <span class="todo">[products to supply]</span></p>
+          <h3 class="tw-title">Sells where the growth is.</h3>
+          <div class="tw-table" role="table" aria-label="Today compared with Botree">
+            <div class="tw-col tw-today" role="rowgroup">
+              <p class="tw-th" role="columnheader">TODAY</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✕</i>Visits the outlets he knows</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✕</i>Same beat for months</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✕</i>Same pitch, schemes unused</p>
+            </div>
+            <span class="tw-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg></span>
+            <div class="tw-col tw-with" role="rowgroup">
+              <p class="tw-th" role="columnheader">WITH BOTREE</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✓</i>Visits the outlets ready to grow</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✓</i>A beat that moves with the market</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✓</i>The right order and scheme per outlet</p>
+              <div class="tw-metrics" role="presentation">
+                <div class="tw-metric"><strong>20%</strong><span>increase in sales per outlet</span></div>
+                <div class="tw-metric"><strong>40%</strong><span>reduction in stockouts</span></div>
+              </div>
+              <p class="tw-runs">Runs on <a href="https://www.botree.ai/sfa/botree-sfa">Botree SFA</a><span class="tw-chip">Van Sales</span><span class="tw-chip">Spoors by Botree</span></p>
+            </div>
+          </div>
         </div>
 
         <!-- The retailer -->
         <div class="tw-panel" role="tabpanel" id="ba-ret" aria-labelledby="bt-ret" hidden>
-          <h3 class="tw-title"><span class="todo">[The retailer — panel title to supply]</span></h3>
-          <p><span class="todo">[TODAY → WITH BOTREE rows to supply]</span></p>
-          <div class="tw-metrics"><div class="tw-metric"><span class="todo">[KPI 1 to supply]</span></div><div class="tw-metric"><span class="todo">[KPI 2 to supply]</span></div></div>
-          <p class="tw-runs">Runs on <span class="todo">[products to supply]</span></p>
+          <h3 class="tw-title">Stocks more of your brand.</h3>
+          <div class="tw-table" role="table" aria-label="Today compared with Botree">
+            <div class="tw-col tw-today" role="rowgroup">
+              <p class="tw-th" role="columnheader">TODAY</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✕</i>Never sees the live scheme</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✕</i>Runs out and stocks a rival</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✕</i>Reorders from memory</p>
+            </div>
+            <span class="tw-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg></span>
+            <div class="tw-col tw-with" role="rowgroup">
+              <p class="tw-th" role="columnheader">WITH BOTREE</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✓</i>Sees schemes as he orders</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✓</i>Nudged before stock runs out</p>
+              <p class="tw-td" role="cell"><i aria-hidden="true">✓</i>Discovers what sells in stores like his</p>
+              <div class="tw-metrics" role="presentation">
+                <div class="tw-metric"><strong>40%</strong><span>more orders placed after hours</span></div>
+              </div>
+              <p class="tw-runs">Runs on <span class="tw-chip">Botree RetailOne</span></p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -451,10 +484,11 @@
     <div class="prism-head reveal">
       <h2 class="h2" id="pm-title">Prism modules, organised around the job to be done</h2>
       <div class="segmented" role="tablist" aria-label="Prism modules" data-tabs>
-        <button class="seg" type="button" role="tab" aria-selected="true" aria-controls="pm-1" id="pmt-1">Sell more per outlet</button>
-        <button class="seg" type="button" role="tab" aria-selected="false" aria-controls="pm-2" id="pmt-2" tabindex="-1">Cover the right outlets</button>
-        <button class="seg" type="button" role="tab" aria-selected="false" aria-controls="pm-3" id="pmt-3" tabindex="-1">Spend trade money wisely</button>
-        <button class="seg" type="button" role="tab" aria-selected="false" aria-controls="pm-4" id="pmt-4" tabindex="-1">See and act faster</button>
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button class="seg bd-fx" type="button" role="tab" aria-selected="true" aria-controls="pm-1" id="pmt-1"><span class="bd-liquid" aria-hidden="true"></span><span class="bd-label">Sell more per outlet</span><span class="bd-sparks" aria-hidden="true"></span></button>
+        <button class="seg bd-fx" type="button" role="tab" aria-selected="false" aria-controls="pm-2" id="pmt-2" tabindex="-1"><span class="bd-liquid" aria-hidden="true"></span><span class="bd-label">Cover the right outlets</span><span class="bd-sparks" aria-hidden="true"></span></button>
+        <button class="seg bd-fx" type="button" role="tab" aria-selected="false" aria-controls="pm-3" id="pmt-3" tabindex="-1"><span class="bd-liquid" aria-hidden="true"></span><span class="bd-label">Spend trade money wisely</span><span class="bd-sparks" aria-hidden="true"></span></button>
+        <button class="seg bd-fx" type="button" role="tab" aria-selected="false" aria-controls="pm-4" id="pmt-4" tabindex="-1"><span class="bd-liquid" aria-hidden="true"></span><span class="bd-label">See and act faster</span><span class="bd-sparks" aria-hidden="true"></span></button>
       </div>
     </div>
 
@@ -524,9 +558,131 @@
         </article>
 
     </div>
-    <div class="pf pf-todo" role="tabpanel" id="pm-2" aria-labelledby="pmt-2" hidden><span class="todo">[Cover the right outlets — module cards to supply]</span></div>
-    <div class="pf pf-todo" role="tabpanel" id="pm-3" aria-labelledby="pmt-3" hidden><span class="todo">[Spend trade money wisely — module cards to supply]</span></div>
-    <div class="pf pf-todo" role="tabpanel" id="pm-4" aria-labelledby="pmt-4" hidden><span class="todo">[See and act faster — module cards to supply]</span></div>
+    <div class="pf pf4" role="tabpanel" id="pm-2" aria-labelledby="pmt-2" hidden>
+        <article class="pf-card">
+          <div class="pf-copy">
+            <div class="row"><span class="for">FOR THE SALESPERSON</span><span class="chip chip-ag">Agentic</span></div>
+            <h3>AI Route Optimization</h3>
+            <p>Beats that adapt as the market moves, so every route earns its time.</p>
+          </div>
+          <div class="pf-ui ui-route" aria-hidden="true">
+            <div class="ui-win">
+              <svg class="g-route" viewBox="0 0 260 150" preserveAspectRatio="xMidYMid meet">
+                <path class="r-old" d="M24 120 L70 40 L120 110 L170 30 L236 96"/>
+                <path class="r-new" d="M24 120 C60 112 70 84 96 74 S150 56 170 52 S220 70 236 96"/>
+                <circle class="pin" cx="24" cy="120" r="6"/><circle class="pin" cx="96" cy="74" r="6"/><circle class="pin hot" cx="170" cy="52" r="7"/><circle class="pin" cx="236" cy="96" r="6"/>
+                <circle class="pin dim" cx="70" cy="40" r="4"/><circle class="pin dim" cx="120" cy="110" r="4"/>
+              </svg>
+              <div class="ui-cta"><span class="sk w40 light"></span><b><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z"/></svg></b></div>
+            </div>
+          </div>
+          <div class="pf-proof stat"><strong>30%</strong><span>growth in sales productivity</span></div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-copy">
+            <div class="row"><span class="for">FOR SALES LEADERSHIP</span><span class="chip chip-ag">Agentic</span></div>
+            <h3>Outlet Pulse</h3>
+            <p>Growth pockets and at-risk outlets surfaced early, while there is still time to act.</p>
+          </div>
+          <div class="pf-ui ui-pulse" aria-hidden="true">
+            <div class="ui-win">
+              <div class="ui-row"><i class="th"></i><span class="sk w60"></span><b class="trend up">↑</b></div>
+              <div class="ui-row hot-warn"><i class="th"></i><span class="sk w50"></span><b class="trend down">↓</b></div>
+              <div class="ui-row"><i class="th"></i><span class="sk w70"></span><b class="trend up">↑</b></div>
+              <div class="ui-row hot-warn"><i class="th"></i><span class="sk w40"></span><b class="trend down">↓</b></div>
+            </div>
+          </div>
+          <div class="pf-proof stat"><strong>22%</strong><span>decrease in outlet de-growth</span></div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-copy">
+            <div class="row"><span class="for">FOR SALES LEADERSHIP</span><span class="chip chip-ml">AI/ML</span></div>
+            <h3>Target Disaggregation</h3>
+            <p>Business targets translated into outlet-level execution for every rep.</p>
+          </div>
+          <div class="pf-ui ui-target" aria-hidden="true">
+            <div class="ui-win">
+              <div class="t-total"><span></span></div>
+              <svg class="g-split" viewBox="0 0 260 34" preserveAspectRatio="none"><path d="M130 0 V10 M130 10 H32 V34 M130 10 H97 V34 M130 10 H163 V34 M130 10 H228 V34"/></svg>
+              <div class="t-reps"><span style="--h:70%"></span><span style="--h:52%"></span><span style="--h:86%"></span><span style="--h:60%"></span></div>
+            </div>
+          </div>
+          <div class="pf-proof stat"><strong>80%</strong><span>of target-setting work automated</span></div>
+        </article>
+    </div>
+    <div class="pf pf4" role="tabpanel" id="pm-3" aria-labelledby="pmt-3" hidden>
+        <article class="pf-card">
+          <div class="pf-copy">
+            <div class="row"><span class="for">FOR TRADE MARKETING</span><span class="chip chip-ml">AI/ML</span></div>
+            <h3>Scheme Simulation</h3>
+            <p>Likely returns evaluated before trade spend is committed.</p>
+          </div>
+          <div class="pf-ui ui-scheme" aria-hidden="true">
+            <div class="ui-win">
+              <svg class="g-sim" viewBox="0 0 260 120" preserveAspectRatio="none">
+                <path class="base" d="M10 96 L60 90 L110 92 L160 86 L210 88 L250 84"/>
+                <path class="area" d="M10 96 L60 80 L110 70 L160 52 L210 40 L250 26 L250 110 L10 110 Z"/>
+                <path class="proj" d="M10 96 L60 80 L110 70 L160 52 L210 40 L250 26"/>
+                <circle cx="250" cy="26" r="5"/>
+              </svg>
+              <div class="ui-cta"><span class="sk w40 light"></span><b>✓</b></div>
+            </div>
+          </div>
+          <div class="pf-proof stat"><strong>14%</strong><span>better trade spend effectiveness</span></div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-copy">
+            <div class="row"><span class="for">FOR FINANCE AND AUDIT</span><span class="chip chip-ml">AI/ML</span></div>
+            <h3>Fraud Sales Alert</h3>
+            <p>Unusual sales and claim patterns flagged early to protect revenue.</p>
+          </div>
+          <div class="pf-ui ui-fraud" aria-hidden="true">
+            <div class="ui-win">
+              <div class="ui-row"><i class="th"></i><span class="sk w60"></span><span class="sk w20"></span></div>
+              <div class="ui-row flag"><i class="th"></i><span class="sk w50"></span><b class="warn">!</b></div>
+              <div class="ui-row"><i class="th"></i><span class="sk w70"></span><span class="sk w20"></span></div>
+              <div class="ui-row"><i class="th"></i><span class="sk w40"></span><span class="sk w20"></span></div>
+            </div>
+          </div>
+          <div class="pf-proof stat"><strong>30%</strong><span>higher fraud detection efficiency</span></div>
+        </article>
+    </div>
+    <div class="pf pf4" role="tabpanel" id="pm-4" aria-labelledby="pmt-4" hidden>
+        <article class="pf-card">
+          <div class="pf-copy">
+            <div class="row"><span class="for">FOR SALES LEADERSHIP</span><span class="chip chip-ag">Agentic</span></div>
+            <h3>AI Conversational Reporting</h3>
+            <p>Ask in plain English about any distributor, beat or brand, and get the why with the next action.</p>
+          </div>
+          <div class="pf-ui ui-convo" aria-hidden="true">
+            <div class="ui-win">
+              <div class="c-q"><span class="sk w70 light"></span></div>
+              <div class="c-a"><b class="spark"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z"/></svg></b><div class="c-bars"><span style="--h:40%"></span><span style="--h:65%"></span><span class="lo" style="--h:28%"></span><span style="--h:80%"></span><span style="--h:55%"></span></div></div>
+              <div class="c-next"><span class="sk w50"></span><b>→</b></div>
+            </div>
+          </div>
+          <div class="pf-proof out"><b>OUTCOME</b><span>Answers in minutes, not the next reporting cycle</span></div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-copy">
+            <div class="row"><span class="for">FOR THE SALESPERSON</span><span class="chip chip-ml">AI/ML</span></div>
+            <h3>AI Scanalytics</h3>
+            <p>Image recognition that checks shelf and store execution from a photo.</p>
+          </div>
+          <div class="pf-ui ui-scan" aria-hidden="true">
+            <div class="ui-win">
+              <div class="shelf">
+                <div class="s-row"><i></i><i></i><i class="gap"></i><i></i><i></i></div>
+                <div class="s-row"><i></i><i></i><i></i><i></i><i class="gap"></i></div>
+                <span class="scanline"></span>
+                <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+              </div>
+              <div class="ui-cta"><span class="sk w40 light"></span><b>✓</b></div>
+            </div>
+          </div>
+          <div class="pf-proof out"><b>OUTCOME</b><span>Shelf execution verified without manual audits</span></div>
+        </article>
+    </div>
   </section>
 
   <!-- Agents are easy to claim: context feeds the chat -->
@@ -821,6 +977,6 @@
   <div class="video-frame" id="video-frame"></div>
 </dialog>
 
-<script src="script.js?v=20261127152521" defer></script>
+<script src="script.js?v=20261127155600" defer></script>
 </body>
 </html>

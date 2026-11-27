@@ -693,15 +693,17 @@
     ctx.fillStyle = 'rgba(214,196,240,.45)'; ctx.fillRect(0, by - 1, bx, 2);
     if (still) return;
     var T = ms / 1000, n = Math.floor(T / CYCLE), p = (T - n * CYCLE) / CYCLE;
-    // train of dashes running into the tile
-    if (p < ARRIVE) {
-      var e = p / ARRIVE, run = bx + 220, head0 = -220 + e * run, DL = small ? 34 : 60, GAP = small ? 26 : 34;
-      ctx.strokeStyle = '#9B2BEF'; ctx.lineWidth = small ? 3 : 4;
-      for (var d = 0; d < 3; d++) {
-        var hx = head0 - d * (DL + GAP), tx = hx - DL;
-        if (hx < 0 || tx > bx) continue;
-        ctx.beginPath(); ctx.moveTo(Math.max(tx, 0), by); ctx.lineTo(Math.min(hx, bx), by); ctx.stroke();
-      }
+    // train of dashes running into the tile at a constant speed; the lead dash reaches the tile at ARRIVE and the
+    // trailing dashes keep gliding in behind it (hidden under the tile) instead of vanishing
+    var DL = small ? 34 : 60, GAP = small ? 26 : 34, START = -40, speed = (bx - START) / (ARRIVE * CYCLE);
+    var head0 = START + speed * (p * CYCLE);
+    ctx.lineWidth = small ? 3 : 4;
+    for (var d = 0; d < 3; d++) {
+      var hx = head0 - d * (DL + GAP), tx = hx - DL;
+      if (hx <= 0 || tx >= bx) continue;
+      var x0 = Math.max(tx, 0), x1 = Math.min(hx, bx), fade = Math.min(1, x1 / 80);   // soft entry at the left edge
+      ctx.strokeStyle = 'rgba(155,43,239,' + fade + ')';
+      ctx.beginPath(); ctx.moveTo(x0, by); ctx.lineTo(x1, by); ctx.stroke();
     }
     // bursts: this cycle's and the tail of the previous one
     [n, n - 1].forEach(function (c) {
@@ -724,10 +726,105 @@
       hub.classList.toggle("is-hit", sinceA >= 0 && sinceA < .7);
     }
   }
-  function loop(t) { if (visible && t - last > 16) { last = t; if (T0 < 0) T0 = t; draw(t - T0); } requestAnimationFrame(loop); }
+  var clock = 0, prev = -1;
+  function loop(t) {
+    if (prev < 0) prev = t;
+    var dt = Math.min(t - prev, 50); prev = t;
+    if (visible) { clock += dt; if (t - last > 16) { last = t; draw(clock); } }
+    requestAnimationFrame(loop);
+  }
   build(); draw(0);
-  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { build(); draw(performance.now() - Math.max(T0, 0)); }, 120); });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { build(); draw(clock); }, 120); });
   if (still) return;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
   requestAnimationFrame(loop);
+})();
+
+/* Prism modules rows (every tab): three cards fully in view, the fourth peeking in by half; snap to the content edge */
+(function () {
+  var rows = document.querySelectorAll('.pf.pf4');
+  if (!rows.length) return;
+  function size() {
+    rows.forEach(function (row) {
+      if (row.hidden) return;
+      var pad = parseFloat(getComputedStyle(row).paddingLeft || 0);
+      row.style.scrollPaddingLeft = pad + 'px';
+      if (window.innerWidth < 1024) { row.style.removeProperty('--pf-w'); return; }
+      var left = row.getBoundingClientRect().left + pad, gap = 16;
+      var w = (document.documentElement.clientWidth - left - gap * 3) / 3.5;
+      row.style.setProperty('--pf-w', Math.max(300, Math.round(w)) + 'px');
+    });
+  }
+  size(); rows.forEach(function (r) { r.scrollLeft = 0; });
+  window.addEventListener('resize', size);
+  new MutationObserver(function () { size(); rows.forEach(function (r) { if (!r.hidden) r.scrollLeft = 0; }); })
+    .observe(rows[0].parentElement, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+})();
+
+
+
+/* Star sparkles for every .bd-fx button (hero + nav "Book a demo", Prism module tabs) */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var COLORS = ['#FF7A3D', '#FF4F7B', '#D63BE0', '#FFB27A', '#B05CF0'];
+  document.querySelectorAll('.bd-fx').forEach(function (btn) {
+    if (btn.dataset.fxBound) return; btn.dataset.fxBound = '1';
+    var box = btn.querySelector('.bd-sparks'), timer = null;
+    if (!box) return;
+    function spawn(x, y) {
+      if (box.childElementCount > 20) return;
+      var s = document.createElement('i'), size = 6 + Math.random() * 9;
+      s.className = 'wm-spark v1';
+      s.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + size + 'px;height:' + size + 'px;--c:' + COLORS[(Math.random() * COLORS.length) | 0] +
+        ';--dx:' + ((Math.random() - .5) * 36) + 'px;--dy:' + (-30 - Math.random() * 50) + 'px';
+      s.addEventListener('animationend', function () { s.remove(); });
+      box.appendChild(s);
+    }
+    function burst() { var w = btn.offsetWidth, h = btn.offsetHeight; spawn(w * (.08 + Math.random() * .84), h * (.1 + Math.random() * .5)); }
+    btn.addEventListener('pointerenter', function () { for (var i = 0; i < 3; i++) setTimeout(burst, i * 60); clearInterval(timer); timer = setInterval(burst, 130); });
+    btn.addEventListener('pointerleave', function () { clearInterval(timer); timer = null; });
+    btn.addEventListener('pointermove', function (e) {
+      if (Math.random() > .3) return;
+      var r = btn.getBoundingClientRect(); spawn(e.clientX - r.left + (Math.random() - .5) * 20, e.clientY - r.top - 6);
+    });
+  });
+})();
+
+/* Prism module tabs: the black pill glides to the selected tab */
+(function () {
+  var seg = document.querySelector('.segmented .seg-ind');
+  if (!seg) return;
+  var list = seg.parentElement, tabs = list.querySelectorAll('[role="tab"]');
+  function place(instant) {
+    var on = list.querySelector('[role="tab"][aria-selected="true"]');
+    if (!on) return;
+    if (instant) seg.style.transition = 'none';
+    seg.style.width = on.offsetWidth + 'px';
+    seg.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    if (instant) { void seg.offsetWidth; seg.style.transition = ''; }
+  }
+  place(true);
+  new MutationObserver(function () { place(false); }).observe(list, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+  window.addEventListener('resize', function () { place(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(true); });
+})();
+
+/* Prism tabs: stars keep floating up from the selected (gradient) tab; they follow it when another tab is chosen */
+(function () {
+  var list = document.querySelector('.segmented'), ind = list && list.querySelector('.seg-ind');
+  if (!ind || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var COLORS = ['#FF7A3D', '#FF4F7B', '#D63BE0', '#FFB27A', '#B05CF0'], visible = false;
+  function spawn() {
+    if (!visible || document.hidden) return;
+    var tab = list.querySelector('[role="tab"][aria-selected="true"]'), box = tab && tab.querySelector('.bd-sparks');
+    if (!box || box.childElementCount > 14) return;
+    var w = tab.offsetWidth, h = tab.offsetHeight, s = document.createElement('i'), size = 5 + Math.random() * 8;
+    s.className = 'wm-spark v1';
+    s.style.cssText = 'left:' + (w * (.1 + Math.random() * .8)) + 'px;top:' + (h * (.15 + Math.random() * .4)) + 'px;width:' + size + 'px;height:' + size +
+      'px;--c:' + COLORS[(Math.random() * COLORS.length) | 0] + ';--dx:' + ((Math.random() - .5) * 30) + 'px;--dy:' + (-26 - Math.random() * 40) + 'px';
+    s.addEventListener('animationend', function () { s.remove(); });
+    box.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(list); else visible = true;
+  setInterval(spawn, 240);
 })();
