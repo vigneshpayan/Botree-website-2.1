@@ -1,0 +1,38 @@
+<svg width="128" height="112" viewBox="0 0 128 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_i_232_2)">
+<path d="M58.4035 3C60.7129 -0.999995 66.4864 -1 68.7958 3L126.386 102.75C128.696 106.75 125.809 111.75 121.19 111.75H6.00896C1.39016 111.75 -1.4966 106.75 0.812798 102.75L58.4035 3Z" fill="#EE2379"/>
+</g>
+<mask id="mask0_232_2" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="112">
+<path d="M58.4035 3C60.7129 -0.999995 66.4864 -1 68.7958 3L126.386 102.75C128.696 106.75 125.809 111.75 121.19 111.75H6.00896C1.39016 111.75 -1.4966 106.75 0.812798 102.75L58.4035 3Z" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_232_2)">
+<rect x="-7.89844" y="-12" width="71.5" height="141" fill="#6604A0"/>
+<g style="mix-blend-mode:overlay">
+<rect x="-2.45703" y="65.4897" width="66.0273" height="54.1216" fill="url(#paint0_linear_232_2)"/>
+</g>
+<g opacity="0.7" style="mix-blend-mode:hard-light">
+<rect x="52.375" y="11.3784" width="66.0273" height="54.1216" fill="url(#paint1_linear_232_2)"/>
+</g>
+</g>
+<path d="M63.6016 43.457C67.3805 53.6693 75.4322 61.7211 85.6445 65.5C75.4322 69.2789 67.3805 77.3307 63.6016 87.543C59.8227 77.3307 51.7709 69.2789 41.5586 65.5C51.7709 61.7211 59.8227 53.6693 63.6016 43.457Z" fill="white"/>
+<defs>
+<filter id="filter0_i_232_2" x="0" y="0" width="127.199" height="111.75" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="11"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_232_2"/>
+</filter>
+<linearGradient id="paint0_linear_232_2" x1="30.5566" y1="65.4897" x2="30.5566" y2="119.611" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.3"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_232_2" x1="85.3887" y1="65.5" x2="85.3887" y2="11.3784" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0.3"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -4500,3 +4500,35 @@ body { background: #fff; }
 .bt-certs .cert-img img { height: 88px !important; width: auto !important; max-height: none; max-width: 180px; object-fit: contain; }
 .bt-certs li:first-child .cert-img img { height: 64px !important; }
 @media (max-width: 720px) { .bt-certs .cert-img img { height: 68px !important; } .bt-certs li:first-child .cert-img img { height: 48px !important; } }
+/* Hero tile: Botree Prism logo on white with a pink gradient border */
+.hero-hub { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(140deg, #FF7B3A, #EE2379 55%, #B32BD6) border-box !important;
+  border: 3px solid transparent; box-shadow: 0 18px 40px -22px rgba(238, 35, 121, .55) !important; }
+.hero-hub .hero-prism { width: 58%; height: auto; display: block; overflow: visible; }
+.hero-hub .hero-star { transform-box: fill-box; transform-origin: 50% 50%; will-change: transform; transition: filter .25s; }
+.hero-hub.is-hit .hero-star { filter: drop-shadow(0 0 4px rgba(255, 255, 255, .95)); }
+/* Botree Prism logo next to every "Botree Prism" mention */
+.prism-ic { display: inline-block; width: 1.05em; height: auto; vertical-align: -0.12em; margin-right: .4em; flex: none; }
+.prism-ic-lg { width: 22px; margin-right: 8px; vertical-align: middle; }
+.fd-core-top { display: flex; align-items: center; }
+.sx-pill { display: inline-flex; align-items: center; }
+.sx-pill .prism-ic-lg { width: 16px; margin-right: 6px; }
+.fd-k .prism-ic { width: 13px; margin-right: 6px; vertical-align: -1px; }
+.f-cols h3 .prism-ic { width: 14px; vertical-align: -2px; }
+.link-u .prism-ic { width: 16px; vertical-align: -2px; }
+/* Prism logo placement fixes */
+.fd-k .prism-box { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 6px; background: rgba(255, 255, 255, .2); vertical-align: middle; }
+.fd-k .prism-box .prism-ic { width: 13px; margin: 0; vertical-align: 0; }
+.fd-core-top { justify-content: flex-start; gap: 8px; }
+.fd-core-top .prism-ic-lg { margin-right: 0; }
+.sx-pill { padding-left: 12px; }
+.sx-pill .prism-ic-lg { margin-right: 8px; }
+.prism-tile { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #fff; flex: none; box-shadow: 0 0 0 1px rgba(18, 16, 22, .06); }
+.prism-tile .prism-ic { width: 18px; margin: 0; vertical-align: 0; }
+.jr-prism .prism-tile { width: 26px; height: 26px; border-radius: 8px; }
+.jr-prism .prism-tile .prism-ic { width: 15px; }
+.prism-ic-h { width: .78em; margin-right: .28em; vertical-align: -.04em; }
+.fd-k .prism-box { width: 26px; height: 26px; border-radius: 7px; margin: 0 8px 0 2px; }
+.fd-k .prism-box .prism-ic { width: 17px; }
+/* logo on dark: soft 20% white box behind it */
+.agx .link-u .prism-ic, .site-footer .prism-ic { box-sizing: content-box; padding: 4px; border-radius: 6px; background: rgba(255, 255, 255, .2); vertical-align: -6px; }
+.fd-k .prism-box { background: #fff; }
