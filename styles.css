@@ -4532,3 +4532,23 @@ body { background: #fff; }
 /* logo on dark: soft 20% white box behind it */
 .agx .link-u .prism-ic, .site-footer .prism-ic { box-sizing: content-box; padding: 4px; border-radius: 6px; background: rgba(255, 255, 255, .2); vertical-align: -6px; }
 .fd-k .prism-box { background: #fff; }
+/* Footer certifications v2: static, equal-height row */
+.f-certs.f-certs-v2 { display: flex; align-items: stretch; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.f-certs-v2 > span { height: 76px !important; padding: 0 !important; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: #fff; flex: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); transition: transform .25s var(--ease, ease); }
+.f-certs-v2 > span:hover { transform: translateY(-3px); }
+.f-certs-v2 .fc-banner { background: none; }
+.f-certs-v2 .fc-banner img { height: 76px !important; width: auto !important; max-height: none !important; max-width: none !important; display: block; }
+.f-certs-v2 .fc-tile { padding: 0 20px !important; }
+.f-certs-v2 .fc-tile img { height: 34px !important; width: auto !important; max-height: none !important; max-width: 150px !important; }
+.f-certs-v2 .fc-gptw { padding: 6px 12px !important; }
+.f-certs-v2 .fc-gptw img { height: 64px !important; }
+@media (max-width: 1023px) { .f-certs.f-certs-v2 { justify-content: flex-start; } }
+@media (max-width: 720px) {
+  .f-certs.f-certs-v2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .f-certs-v2 > span { height: 64px !important; width: auto; }
+  .f-certs-v2 .fc-banner img { height: 64px !important; width: 100% !important; object-fit: cover; }
+  .f-certs-v2 .fc-tile img { height: 28px !important; }
+  .f-certs-v2 .fc-gptw img { height: 52px !important; }
+}
+@media (max-width: 720px) { .f-certs-v2 .fc-tile img { height: auto !important; max-height: 26px !important; max-width: 110px !important; } }
