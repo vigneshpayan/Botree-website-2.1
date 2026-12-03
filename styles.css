@@ -4552,3 +4552,31 @@ body { background: #fff; }
   .f-certs-v2 .fc-gptw img { height: 52px !important; }
 }
 @media (max-width: 720px) { .f-certs-v2 .fc-tile img { height: auto !important; max-height: 26px !important; max-width: 110px !important; } }
+
+/* ===== Figma layout pass (Frame 427321291) ===== */
+/* Three people: inset rounded dark card with white page space left/right (no full-bleed band) */
+.band-d.people-ba { box-shadow: none !important; clip-path: none !important; border-radius: 28px;
+  margin: 72px max(16px, calc((100% - 1280px) / 2)) !important; width: auto; }
+.band-d.people-ba > .section-inner { width: auto; padding-inline: clamp(20px, 4vw, 50px); }
+/* Persona list as in the Figma: no boxes, active row bright, others dimmed */
+.people-ba .tw-person { background: none !important; border-color: transparent !important; box-shadow: none !important; }
+.people-ba .tw-person:not([aria-selected="true"]) strong { color: rgba(255, 255, 255, .5); }
+.people-ba .tw-person:not([aria-selected="true"]) small, .people-ba .tw-person:not([aria-selected="true"]) span:not(.tw-av) { opacity: .6; }
+/* Most AI starts with a model: white section, dark diagram card inset to the same width */
+.band-l.cio-flow { background: #fff !important; box-shadow: 0 0 0 100vmax #fff !important; }
+/* Agents: no dark container — light lilac section, dark text, white chat card on the background */
+.band-ai.agx, .band-ai.agx.shell-ink { background: #F5F0FB !important; color: var(--text); border-radius: 0 !important; margin: 0 !important;
+  box-shadow: 0 0 0 100vmax #F5F0FB !important; clip-path: inset(0 -100vmax) !important; }
+.band-ai.agx::before, .band-ai.agx::after, .band-ai .agx-stage::before, .band-ai .agx-stage::after { display: none !important; }
+.band-ai .agx-copy .h2 { color: #121016; }
+.band-ai .agx-copy .agx-strong { color: #6B6672; }
+.band-ai .agx-copy .lead { color: #2B2730; }
+.band-ai .agx-copy .link-u { color: #121016; border-color: #121016; }
+.band-ai .agx-copy .link-u .prism-ic { background: none; padding: 0; }
+.agx-chat { box-shadow: none !important; border: 0; }
+@media (max-width: 720px) { .band-d.people-ba { margin: 40px 12px !important; border-radius: 22px; } }
+.band-soft { background: #fff !important; box-shadow: 0 0 0 100vmax #fff !important; }
+.people-ba .tw-list .tw-person .tw-av, .people-ba .tw-faces i { background: #7209B7 !important; color: #fff; }
+.people-ba .tw-list .tw-person:not([aria-selected="true"]) .tw-av { background: #4A1670 !important; opacity: 1; }
+.people-ba .tw-person:not([aria-selected="true"]) strong { color: rgba(255, 255, 255, .72); }
+.people-ba .tw-person:not([aria-selected="true"]) small, .people-ba .tw-person:not([aria-selected="true"]) span:not(.tw-av) { opacity: 1; color: rgba(255, 255, 255, .62); }
