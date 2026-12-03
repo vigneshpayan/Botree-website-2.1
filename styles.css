@@ -4609,3 +4609,10 @@ body { background: #fff; }
 /* AI-native layer: breathing room below the staircase */
 section.band-soft { padding-bottom: 120px !important; }
 @media (max-width: 720px) { section.band-soft { padding-bottom: 72px !important; } }
+/* Three people: selected persona gets the soft highlighted box (as in the reference) */
+.people-ba .tw-person { border: 1px solid transparent !important; border-radius: 15px !important; transition: background-color .3s, border-color .3s; }
+.people-ba .tw-person[aria-selected="true"] { background: rgba(255, 255, 255, .12) !important; border-color: rgba(255, 255, 255, .2) !important; }
+.people-ba .tw-person:not([aria-selected="true"]):hover { background: rgba(255, 255, 255, .05) !important; }
+/* Carton journey "Prism here": solid purple callout (no orange gradient) */
+.jr-prism { background: #5B17A8 !important; background-image: none !important; box-shadow: none !important; border-color: transparent !important; color: #fff; }
+.jr-prism .prism-tile { background: rgba(255, 255, 255, .92); }
