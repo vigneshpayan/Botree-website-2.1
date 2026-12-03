@@ -4580,3 +4580,32 @@ body { background: #fff; }
 .people-ba .tw-list .tw-person:not([aria-selected="true"]) .tw-av { background: #4A1670 !important; opacity: 1; }
 .people-ba .tw-person:not([aria-selected="true"]) strong { color: rgba(255, 255, 255, .72); }
 .people-ba .tw-person:not([aria-selected="true"]) small, .people-ba .tw-person:not([aria-selected="true"]) span:not(.tw-av) { opacity: 1; color: rgba(255, 255, 255, .62); }
+/* Prism tabs: solid purple selected pill (no gradient, glow or floating stars) */
+.seg-ind { background: #6A0DAD !important; box-shadow: none !important; }
+.segmented .seg.bd-fx[aria-selected="true"] .bd-sparks { display: none; }
+.segmented .seg.bd-fx[aria-selected="true"] { color: #fff; font-weight: 500; }
+/* Prism tabs hover: solid purple tint, no orange gradient or stars */
+.segmented .seg.bd-fx .bd-liquid, .segmented .seg.bd-fx .bd-sparks { display: none !important; }
+.segmented .seg.bd-fx:not([aria-selected="true"]):hover { background: #EFE5F9; color: #6A0DAD; border-radius: 999px; }
+
+/* ===== AI-native staircase (ref): no connector line, number badge inside each card top-right ===== */
+.sx-line .sx-up, .sx-rail-prism { display: none !important; }
+.sx-card { position: relative; padding: 34px !important; }
+.sx-card .sx-num { position: absolute !important; top: 26px !important; right: 26px !important; left: auto !important; bottom: auto !important;
+  width: 50px; height: 50px; border-radius: 50%; display: grid !important; place-items: center; margin: 0 !important; transform: none !important;
+  background: #0B0712 !important; color: #fff !important; border: 0 !important; font: 500 15px var(--mono); box-shadow: 0 0 0 5px rgba(255, 255, 255, .6) !important; }
+.s1 .sx-card .sx-num { background: #fff !important; color: #5A5561 !important; border: 1px solid #E2DED7 !important; box-shadow: 0 0 0 5px rgba(255, 255, 255, .6) !important; }
+.sx-card .tag { align-self: flex-start; }
+.sx-card h3 { margin-top: 28px; font-size: clamp(30px, 2.6vw, 42px); letter-spacing: -0.03em; }
+.sx-card p { font-size: 17px; line-height: 1.6; }
+@media (max-width: 720px) { .sx-card { padding: 24px !important; } .sx-card .sx-num { top: 20px !important; right: 20px !important; width: 42px; height: 42px; font-size: 13px; } }
+@media (min-width: 1024px) {
+  .s1 .sx-card { height: 330px !important; } .s2 .sx-card { height: 400px !important; }
+  .s3 .sx-card { height: 470px !important; } .s4 .sx-card { height: 540px !important; }
+}
+.sx-card p { font-size: 16px; }
+.s4 .sx-card .tag, .s4 .sx-card .tag-dark { background: #fff !important; color: #121016 !important; border-color: #fff !important; }
+.s4 .sx-card h3 { color: #121016; }
+/* AI-native layer: breathing room below the staircase */
+section.band-soft { padding-bottom: 120px !important; }
+@media (max-width: 720px) { section.band-soft { padding-bottom: 72px !important; } }
