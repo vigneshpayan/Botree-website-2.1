@@ -4760,3 +4760,6 @@ section.band-l.shell.cio-flow::before { background: radial-gradient(circle, rgba
 @keyframes agxSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .agx-w { opacity: 0; filter: blur(4px); transition: opacity .45s ease, filter .45s ease; }
 .agx-w.on { opacity: 1; filter: none; }
+/* entry starts a little further in, so the grow reads clearly */
+:root { --ai-in: clamp(20px, 8vw, 130px); }
+@media (max-width: 720px) { :root { --ai-in: 4vw; } }

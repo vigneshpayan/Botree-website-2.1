@@ -844,7 +844,7 @@
   function update() {
     ticking = false;
     var vh = window.innerHeight, top = sec.getBoundingClientRect().top;
-    var p = (vh * 0.9 - top) / (vh * 0.75);     // grows while it travels through the middle of the screen (done when its top is ~15% from the top)
+    var p = (vh * 0.95 - top) / (vh * 1.2);     // grows over a longer scroll: starts as it enters, finishes only once its top has passed the top of the screen
     p = Math.max(0, Math.min(1, p));
     p = p * p * (3 - 2 * p);                     // ease in-out
     sec.style.setProperty('--ai-p', p.toFixed(3));
