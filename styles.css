@@ -4753,8 +4753,6 @@ section.band-l.shell.cio-flow::before { background: radial-gradient(circle, rgba
 .cio-flow .tone2, .band-soft .tone2 { color: #fff !important; }
 /* Stack section, monotone: one purple for all integration icons; certificates in greyscale until hovered */
 .ox .bt-chip .ox-ic { background: #7209B7 !important; background-image: none !important; color: #fff !important; }
-.ox .bt-certs .cert-img img { filter: grayscale(1) contrast(1.05); opacity: .75; transition: filter .3s, opacity .3s, transform .3s; }
-.ox .bt-certs li:hover .cert-img img { filter: none; opacity: 1; }
 /* Chat story: soft fade-ups and word-by-word reveal (no letter typing, no resizing) */
 .agx-thread .is-soft { animation: agxSoft .5s cubic-bezier(.22, 1, .36, 1) both !important; }
 @keyframes agxSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
