@@ -604,34 +604,37 @@
     a0.childNodes.forEach(function (n) { segs.push([n.textContent, n.nodeType === 1]); });
     thread.innerHTML = ''; busy = true;
     if (tryBox) tryBox.classList.add('is-pre');
+    // Smooth story: the question fades up whole, Prism "thinks", then the answer's words fade in one by one inside a
+    // bubble that is already its final size (no re-wrapping or jumping), then the chips arrive.
     var io = new IntersectionObserver(function (en) {
       if (!en[0].isIntersecting) return; io.disconnect();
       setTimeout(function () {
-        var qb = bubble('bubble-q', ''), i = 0;
-        var tq = setInterval(function () {
-          qb.textContent = qText.slice(0, ++i);
-          if (i >= qText.length) { clearInterval(tq); think(); }
-        }, 32);
-      }, 450);
+        var qb = bubble('bubble-q', qText); qb.classList.add('is-soft');
+        setTimeout(think, 700);
+      }, 350);
     }, { threshold: .45 });
     io.observe(stage);
     function think() {
       var dots = document.createElement('span');
-      dots.className = 'agx-dots'; dots.setAttribute('aria-label', 'Prism is typing'); dots.innerHTML = '<i></i><i></i><i></i>';
-      setTimeout(function () { thread.appendChild(dots); }, 250);
-      setTimeout(function () { dots.remove(); stream(); }, 1500);
+      dots.className = 'agx-dots is-soft'; dots.setAttribute('aria-label', 'Prism is typing'); dots.innerHTML = '<i></i><i></i><i></i>';
+      thread.appendChild(dots);
+      setTimeout(function () { dots.remove(); stream(); }, 1300);
     }
     function stream() {
-      var ab = document.createElement('p'); ab.className = 'bubble-a is-new'; thread.appendChild(ab);
-      var words = [];
-      segs.forEach(function (sg) { sg[0].split(/(\s+)/).forEach(function (w) { if (w) words.push([w, sg[1]]); }); });
-      var k = 0, cur = null, curBold = null;
-      var tw = setInterval(function () {
-        var w = words[k++];
-        if (cur === null || curBold !== w[1]) { cur = w[1] ? document.createElement('strong') : document.createTextNode(''); curBold = w[1]; ab.appendChild(cur); }
-        cur.textContent += w[0]; thread.scrollTop = thread.scrollHeight;
-        if (k >= words.length) { clearInterval(tw); setTimeout(function () { if (tryBox) tryBox.classList.remove('is-pre'); busy = false; }, 350); }
-      }, 45);
+      var ab = document.createElement('p'); ab.className = 'bubble-a is-soft';
+      var spans = [];
+      segs.forEach(function (sg) {
+        var host = sg[1] ? document.createElement('strong') : ab;
+        sg[0].split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { host.appendChild(document.createTextNode(w)); return; }
+          var sp = document.createElement('span'); sp.className = 'agx-w'; sp.textContent = w; host.appendChild(sp); spans.push(sp);
+        });
+        if (sg[1]) ab.appendChild(host);
+      });
+      thread.appendChild(ab); thread.scrollTop = thread.scrollHeight;
+      spans.forEach(function (sp, k) { setTimeout(function () { sp.classList.add('on'); }, 60 + k * 70); });
+      setTimeout(function () { if (tryBox) tryBox.classList.remove('is-pre'); busy = false; }, 60 + spans.length * 70 + 400);
     }
   }
 })();
@@ -832,3 +835,30 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(list); else visible = true;
   setInterval(spawn, 240);
 })();
+
+/* AI chapter: the first AI section grows from an inset card to full width as it scrolls in; the last one shrinks back into a card as it scrolls out */
+(function () {
+  var sec = document.querySelector('section.cio-flow'), exit = document.querySelector('section.agx');
+  if (!sec || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, top = sec.getBoundingClientRect().top;
+    var p = (vh * 0.9 - top) / (vh * 0.75);     // grows while it travels through the middle of the screen (done when its top is ~15% from the top)
+    p = Math.max(0, Math.min(1, p));
+    p = p * p * (3 - 2 * p);                     // ease in-out
+    sec.style.setProperty('--ai-p', p.toFixed(3));
+    if (exit) {
+      var bot = exit.getBoundingClientRect().bottom;
+      var q = (vh * 0.85 - bot) / (vh * 0.7);    // shrinks as its bottom travels up through the middle of the screen
+      q = Math.max(0, Math.min(1, q));
+      q = q * q * (3 - 2 * q);
+      exit.style.setProperty('--ai-q', q.toFixed(3));
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+

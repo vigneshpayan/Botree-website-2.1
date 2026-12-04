@@ -4616,3 +4616,147 @@ section.band-soft { padding-bottom: 120px !important; }
 /* Carton journey "Prism here": solid purple callout (no orange gradient) */
 .jr-prism { background: #5B17A8 !important; background-image: none !important; box-shadow: none !important; border-color: transparent !important; color: #fff; }
 .jr-prism .prism-tile { background: rgba(255, 255, 255, .92); }
+
+/* ===== Three people (ref): light section, dark text, light-purple selection ===== */
+.band-d.people-ba { background: #F6F0FB !important; color: #121016; }
+.band-d.people-ba::before, .band-d.people-ba::after { display: none !important; }
+.people-ba .h2, .people-ba h2 { color: #121016 !important; }
+.people-ba .cx-head .lead, .people-ba .lead { color: #2B2730 !important; }
+.people-ba .tw-faces i { box-shadow: 0 0 0 4px #F6F0FB !important; }
+/* persona list */
+.people-ba .tw-person[aria-selected="true"] { background: #E8D8F6 !important; }
+.people-ba .tw-person[aria-selected="true"] strong { color: #121016 !important; }
+.people-ba .tw-person[aria-selected="true"] small, .people-ba .tw-person[aria-selected="true"] span:not(.tw-av) { color: #4A4552 !important; opacity: 1 !important; }
+.people-ba .tw-list .tw-person[aria-selected="true"] .tw-av { background: #7209B7 !important; color: #fff; }
+.people-ba .tw-list .tw-person:not([aria-selected="true"]) .tw-av { background: #C99BE8 !important; color: #fff; }
+.people-ba .tw-person:not([aria-selected="true"]) strong { color: #8A8492 !important; }
+.people-ba .tw-person:not([aria-selected="true"]):hover { background: #EFE4F9 !important; }
+.people-ba .tw-av svg, .people-ba .tw-av { color: #fff !important; }
+/* panel card */
+.people-ba .tw-panel { background: #fff; border: 1px solid #ECE4F4; box-shadow: 0 30px 60px -40px rgba(60, 20, 100, .35); }
+/* Three people (light): non-selected descriptions and arrows keep previous layout, recoloured for the light background */
+.people-ba .tw-person:not([aria-selected="true"]) small { color: #8A8492 !important; }
+.people-ba .tw-person::after { color: #8A8492; border-color: #8A8492; }
+.people-ba .tw-person[aria-selected="true"]::after { color: #121016; border-color: #121016; }
+/* Three people: full-width light band (no side gutters) */
+.band-d.people-ba { margin: 0 !important; border-radius: 0 !important; box-shadow: 0 0 0 100vmax #F6F0FB !important; clip-path: inset(0 -100vmax) !important; }
+
+/* ===== AI chapter: the four AI sections share one deep-purple background.
+   "Most AI starts with a model" starts as an inset rounded card and grows to full width as it scrolls in (--ai-p: 0 → 1). ===== */
+:root { --ai-bg: #2A0B45; }
+section.band-l.shell.cio-flow { --ai-p: 0; background: var(--ai-bg) !important; color: #fff;
+  box-shadow: none !important; clip-path: none !important;
+  margin-inline: calc((1 - var(--ai-p)) * clamp(12px, 2vw, 30px)) !important;
+  border-radius: calc((1 - var(--ai-p)) * 32px) calc((1 - var(--ai-p)) * 32px) 0 0 !important;
+  will-change: margin, border-radius; }
+section.band-soft, section.pmx, section.agx, .band-ai.agx.shell-ink {
+  background: var(--ai-bg) !important; box-shadow: 0 0 0 100vmax var(--ai-bg) !important; clip-path: inset(0 -100vmax) !important;
+  border-radius: 0 !important; margin: 0 !important; color: #fff; }
+/* the diagram card merges into the chapter background */
+.cio-flow .fd { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+/* light text on the dark chapter */
+.cio-flow .cx-head .h2, .band-soft .head-center .h2, .pmx .prism-head .h2, .band-ai .agx-copy .h2 { color: #fff !important; }
+.cio-flow .tone2, .band-soft .tone2, .band-ai .agx-copy .agx-strong { color: #9A8BB0 !important; }
+.cio-flow .cx-head .lead, .band-ai .agx-copy .lead { color: rgba(255, 255, 255, .82) !important; }
+.band-ai .agx-copy .link-u { color: #fff !important; border-color: #fff !important; }
+.band-ai .agx-copy .link-u .prism-ic { background: rgba(255, 255, 255, .95); padding: 3px; border-radius: 5px; }
+@media (prefers-reduced-motion: reduce) { section.cio-flow { --ai-p: 1; } }
+section.band-l.shell.cio-flow { box-shadow: none !important; clip-path: none !important; margin-inline: calc((1 - var(--ai-p)) * clamp(12px, 2vw, 30px)) !important; border-radius: calc((1 - var(--ai-p)) * 32px) calc((1 - var(--ai-p)) * 32px) 0 0 !important; }
+@media (prefers-reduced-motion: reduce) { section.band-l.shell.cio-flow { --ai-p: 1; } }
+/* seamless AI chapter: no hairline between the dark sections */
+section.band-soft, section.pmx, section.agx { border-top: 0 !important; margin-top: -1px !important; }
+
+/* ===== AI chapter refinements ===== */
+/* 1 · bigger start inset so the grow-to-full is felt (starts ~6vw in, 40px corners) */
+section.band-l.shell.cio-flow { margin-inline: calc((1 - var(--ai-p)) * clamp(24px, 6vw, 96px)) !important;
+  border-radius: calc((1 - var(--ai-p)) * 40px) calc((1 - var(--ai-p)) * 40px) 0 0 !important; }
+/* 2 · dot pattern across the whole section (not just around the diagram) */
+section.band-l.shell.cio-flow { background-image: radial-gradient(circle, rgba(255, 255, 255, .10) 1px, transparent 1.5px) !important;
+  background-size: 22px 22px !important; background-color: var(--ai-bg) !important; }
+.cio-flow .fd-px { -webkit-mask: none !important; mask: none !important; opacity: 0; }
+.cio-flow .fd, .cio-flow .fd-ai { overflow: visible; }
+/* 3 · AI-native staircase: readable dark text on the light cards; Agentic = white → orange */
+.band-soft .sx-card, .band-soft .sx-card h3 { color: #121016 !important; }
+.band-soft .sx-card p { color: #3D3845 !important; }
+.s1 .sx-card { background: #E4E1E6 !important; }
+.s4 .sx-card { background: linear-gradient(180deg, #FDEBE3 0%, #FDD6C2 40%, #FFA06A 78%, #FF7A3D 100%) !important; }
+.s4 .sx-card p { color: #2B2730 !important; }
+/* 4 · Prism tabs on dark: outlined pill, white labels; module cards light purple */
+.pmx .segmented { background: transparent !important; border: 1px solid rgba(255, 255, 255, .5) !important; }
+.pmx .segmented .seg:not([aria-selected="true"]) { color: #fff !important; }
+.pmx .segmented .seg.bd-fx:not([aria-selected="true"]):hover { background: rgba(255, 255, 255, .1) !important; color: #fff !important; }
+.pmx .pf-card { background: #EADFF6 !important; border-color: #DCCBEE !important; }
+.pmx .pf-ui { background: #F6F0FC !important; }
+/* text inside light cards stays dark within the dark AI chapter */
+.pmx .pf-card, .pmx .pf-card h3 { color: #121016 !important; }
+.pmx .pf-card .pf-copy p { color: #3D3845 !important; }
+.cio-flow .fd-core, .cio-flow .fd-core li, .cio-flow .fd-core span, .cio-flow .fd-core p { color: #121016; }
+.cio-flow .fd-core .fd-core-name { color: #3D3845; }
+/* remove the inner panel box so the pattern reads as one surface */
+.cio-flow .fd-ai, .cio-flow .fd-ai::before, .cio-flow .fd-ai::after, .cio-flow .fd::before, .cio-flow .fd::after { background: none !important; box-shadow: none !important; }
+.cio-flow .fd-net { opacity: .22; }
+.cio-flow .fd-net, .cio-flow .fd-scan { display: none !important; }
+
+
+/* ===== AI chapter exit: the Agents section shrinks back into an inset rounded card as you scroll out (--ai-q: 0 → 1) ===== */
+section.band-ai.shell.agx { --ai-q: 0; box-shadow: none !important; clip-path: none !important;
+  margin: 0 calc(var(--ai-q) * clamp(24px, 6vw, 96px)) !important;
+  border-radius: 0 0 calc(var(--ai-q) * 40px) calc(var(--ai-q) * 40px) !important; will-change: margin, border-radius; }
+
+/* Model section: stronger dot pattern + a soft "loading" light that sweeps across it */
+section.band-l.shell.cio-flow { position: relative; isolation: isolate;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, .17) 1.1px, transparent 1.7px) !important; background-size: 22px 22px !important; }
+section.band-l.shell.cio-flow::before { content: "" !important; display: block !important; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(circle, rgba(232, 200, 255, .75) 1.3px, transparent 1.9px) 0 0 / 22px 22px;
+  -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%) no-repeat; mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, .55) 45%, transparent 100%) no-repeat;
+  -webkit-mask-size: 46% 70%; mask-size: 46% 70%; -webkit-mask-position: -60% 30%; mask-position: -60% 30%; opacity: .9; }
+section.band-l.shell.cio-flow > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  section.band-l.shell.cio-flow::before { animation: aiSplash 7s cubic-bezier(.45, 0, .55, 1) infinite; }
+}
+@keyframes aiSplash {
+  0%   { -webkit-mask-position: -60% 20%; mask-position: -60% 20%; opacity: 0; }
+  12%  { opacity: .9; }
+  50%  { -webkit-mask-position: 50% 60%; mask-position: 50% 60%; opacity: .9; }
+  88%  { opacity: .9; }
+  100% { -webkit-mask-position: 160% 30%; mask-position: 160% 30%; opacity: 0; }
+}
+
+/* ===== AI chapter fixes ===== */
+/* centre the container sections again (margin:0 had removed their auto side margins) */
+section.band-soft, section.pmx { margin-left: auto !important; margin-right: auto !important; }
+/* entry/exit without reflow: the sections stay full width and a clip-path draws the inset card,
+   so text never re-wraps mid-scroll (this removes the exit jerk) */
+:root { --ai-in: clamp(16px, 6vw, 96px); }
+@media (max-width: 720px) { :root { --ai-in: 3vw; } }
+.ai-entry-bg { background: #F6F0FB; }   /* gutters match the Three people section above */
+section.band-l.shell.cio-flow { margin-inline: 0 !important; border-radius: 0 !important; box-shadow: none !important; will-change: clip-path;
+  clip-path: inset(0 calc((1 - var(--ai-p)) * var(--ai-in)) 0 calc((1 - var(--ai-p)) * var(--ai-in)) round calc((1 - var(--ai-p)) * 40px) calc((1 - var(--ai-p)) * 40px) 0 0) !important; }
+section.band-ai.shell.agx { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; will-change: clip-path;
+  clip-path: inset(0 calc(var(--ai-q) * var(--ai-in)) 0 calc(var(--ai-q) * var(--ai-in)) round 0 0 calc(var(--ai-q) * 40px) calc(var(--ai-q) * 40px)) !important; }
+
+/* Model section pattern: much softer */
+section.band-l.shell.cio-flow { background-image: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.6px) !important; }
+section.band-l.shell.cio-flow::before { background: radial-gradient(circle, rgba(232, 200, 255, .32) 1.2px, transparent 1.8px) 0 0 / 22px 22px !important; }
+/* AI-native staircase: back to the previous (pre-monotone) typography */
+.band-soft .sx-card h3 { font-size: 32px !important; font-weight: 500; letter-spacing: -0.03em; line-height: 1.6; margin-top: 18px; }
+.band-soft .sx-card p { font-size: 15px !important; line-height: 24px !important; color: #5A5561 !important; }
+.band-soft .s4 .sx-card h3 { color: #1F0636 !important; }
+.band-soft .s4 .sx-card p { color: #2B2730 !important; }
+/* "AI" in the model headline: the hero's orange → purple gradient */
+.cio-flow .h2 .ai-word { background: linear-gradient(90deg, #FF8A2B 0%, #F2547A 50%, #B05CF0 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; }
+/* AI chapter: the key word of every AI heading carries the orange → purple gradient */
+.cio-flow .h2 .ai-word, .band-soft .h2 .ai-word, .pmx .h2 .ai-word, .band-ai .agx-copy .h2 .ai-word {
+  background: linear-gradient(90deg, #FF8A2B 0%, #F2547A 50%, #B05CF0 100%); -webkit-background-clip: text; background-clip: text;
+  color: transparent !important; -webkit-text-fill-color: transparent; }
+/* AI chapter second-line headings in white */
+.cio-flow .tone2, .band-soft .tone2 { color: #fff !important; }
+/* Stack section, monotone: one purple for all integration icons; certificates in greyscale until hovered */
+.ox .bt-chip .ox-ic { background: #7209B7 !important; background-image: none !important; color: #fff !important; }
+.ox .bt-certs .cert-img img { filter: grayscale(1) contrast(1.05); opacity: .75; transition: filter .3s, opacity .3s, transform .3s; }
+.ox .bt-certs li:hover .cert-img img { filter: none; opacity: 1; }
+/* Chat story: soft fade-ups and word-by-word reveal (no letter typing, no resizing) */
+.agx-thread .is-soft { animation: agxSoft .5s cubic-bezier(.22, 1, .36, 1) both !important; }
+@keyframes agxSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.agx-w { opacity: 0; filter: blur(4px); transition: opacity .45s ease, filter .45s ease; }
+.agx-w.on { opacity: 1; filter: none; }
